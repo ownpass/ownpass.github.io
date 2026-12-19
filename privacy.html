@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>OwnPass privacy policy</title>
+    <meta name="description" content="What the OwnPass apps, an OwnPass server and this website do with your data.">
+    <meta property="og:title" content="OwnPass privacy policy">
+    <meta property="og:description" content="What the OwnPass apps, an OwnPass server and this website do with your data.">
+    <meta property="og:image" content="https://ownpass.github.io/assets/img/og-image.png">
+    <link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <a href="./"><img src="assets/img/horizontal-colour.svg" alt="OwnPass home"></a>
+        <nav aria-label="Main">
+            <a href="./#features">Features</a>
+            <a href="./#security">Security</a>
+            <a href="./#download">Download</a>
+            <a href="install.html">Install</a>
+            <a href="https://github.com/ownpass">GitHub</a>
+        </nav>
+    </div>
+</header>
+<main>
+<section>
+    <div class="wrap guide">
+        <h1>Privacy policy</h1>
+        <p>Last updated: 19 December 2026</p>
+        <p>This policy covers the OwnPass apps for Android and iOS, the OwnPass extensions for Chrome and Firefox, the OwnPass web app and server, and this website.</p>
+
+        <h2>In short</h2>
+        <p>The makers of OwnPass receive no data from the apps. There are no analytics, advertisements or crash reports. The apps talk to the OwnPass server whose address you enter, and that server is run by you or by someone you chose, not by us.</p>
+
+        <h2>Who is responsible for your data</h2>
+        <p>Whoever runs a server is responsible for the data on it. Ask that person or organisation to see, correct or delete your data, and to learn how long their logs and backups are kept.</p>
+
+        <h2>What a server stores</h2>
+        <p>Your items are encrypted on your device. The server cannot read their names, websites, fields or types, and never receives your master password or recovery key. It does store:</p>
+        <ul>
+            <li>your name, e-mail address and role, when your account was made and when you last logged in;</li>
+            <li>encrypted items and keys, their size, and when they changed;</li>
+            <li>who shares an item with whom, and whether they may edit it;</li>
+            <li>your devices: their name, description, IP address, browser or app identification, and when they were last used;</li>
+            <li>data needed to log you in safely, such as hashes of login keys and session tokens, the secret for two-step verification, and counters that limit repeated attempts;</li>
+            <li>invitations, with the name and e-mail address of the person invited;</li>
+            <li>item type definitions, which are not encrypted and are visible to everyone on the server.</li>
+        </ul>
+        <p>Other people on the same server can find your name and e-mail address so that they can share items with you. The server sends e-mail, such as invitations and codes for new devices, through the mail provider that its administrator chose.</p>
+
+        <h2>What stays on your device</h2>
+        <p>The apps remember the server address, your e-mail address, a token that identifies the device, and information used to detect a changed sharing key or an outdated answer from the server. Keys and decrypted items are removed when the app locks.</p>
+
+        <h2>Permissions</h2>
+        <ul>
+            <li><strong>Android, internet:</strong> to reach your server.</li>
+            <li><strong>Android, biometrics:</strong> to unlock with your fingerprint. The app does not receive your fingerprint.</li>
+            <li><strong>Android, autofill:</strong> if you turn it on, the app looks at the login form being filled and the website or app it belongs to, on your device, to offer the matching item.</li>
+            <li><strong>iOS, network and Face ID or Touch ID:</strong> to reach your server and to unlock the app. The app does not receive your face or fingerprint.</li>
+            <li><strong>iOS, AutoFill:</strong> if you turn it on, the app uses the website or app you are signing in to, on your device, to offer the matching item.</li>
+            <li><strong>Chrome and Firefox, your server:</strong> to reach the server you entered.</li>
+            <li><strong>Chrome and Firefox, active tab and scripting:</strong> after you open OwnPass, to read the address of the current tab and fill the login you chose. The extension does not collect your browsing history.</li>
+            <li><strong>Chrome and Firefox, storage, alarms and clipboard:</strong> to keep the settings above, lock the vault and clear copied secrets.</li>
+        </ul>
+        <p>Data from the browser extensions is used only to provide these features. It is not sold, transferred to third parties, or used for advertising or to judge creditworthiness. The Chrome extension's use of information received from Chrome APIs follows the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
+        <h2>Keeping and deleting data</h2>
+        <p>Deleting an item removes its encrypted content at once. A record that it was deleted is kept for 90 days by default, so that your other devices learn about it. Expired sessions are cleaned up automatically. An administrator can deactivate an account; to have an account and its data erased, ask the administrator of your server. Removing an app removes what it kept on that device, but not what is on the server.</p>
+
+        <h2>This website</h2>
+        <p>This website sets no cookies and uses no analytics. The site is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+
+        <h2>Changes and contact</h2>
+        <p>Changes to this policy appear on this page with a new date. Questions can be asked in the <a href="https://github.com/ownpass/ownpass.github.io/issues">issue tracker of this website</a>. Issues are public, so leave out personal details.</p>
+    </div>
+</section>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="brand">
+            <img src="assets/img/horizontal-reversed.svg" alt="OwnPass">
+            <p>A password manager that you run on your own server.</p>
+        </div>
+        <nav aria-label="Footer">
+            <div>
+                <h2>Product</h2>
+                <ul><li><a href="./#features">Features</a></li><li><a href="./#security">Security</a></li><li><a href="./#download">Download</a></li></ul>
+            </div>
+            <div>
+                <h2>Help</h2>
+                <ul><li><a href="install.html">Install guide</a></li><li><a href="https://github.com/ownpass/ownpass.github.io/issues">Report a problem</a></li><li><a href="privacy.html">Privacy policy</a></li></ul>
+            </div>
+            <div>
+                <h2>Project</h2>
+                <ul><li><a href="https://github.com/ownpass">Source code</a></li><li><a href="https://github.com/ownpass/ownpass/releases">Releases</a></li></ul>
+            </div>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

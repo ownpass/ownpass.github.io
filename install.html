@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Install OwnPass</title>
+    <meta name="description" content="Run your own OwnPass server with Docker.">
+    <meta property="og:title" content="Install OwnPass">
+    <meta property="og:description" content="Run your own OwnPass server with Docker.">
+    <meta property="og:image" content="https://ownpass.github.io/assets/img/og-image.png">
+    <link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <a href="./"><img src="assets/img/horizontal-colour.svg" alt="OwnPass home"></a>
+        <nav aria-label="Main">
+            <a href="./#features">Features</a>
+            <a href="./#security">Security</a>
+            <a href="./#download">Download</a>
+            <a href="install.html" aria-current="page">Install</a>
+            <a href="https://github.com/ownpass">GitHub</a>
+        </nav>
+    </div>
+</header>
+<main>
+<section>
+    <div class="wrap guide">
+        <h1>Install your server</h1>
+        <p>You need no source code. The server runs as published Docker images with a PostgreSQL database.</p>
+
+        <h2>What you need</h2>
+        <ul>
+            <li>A Linux server (x86-64) with Docker Engine and the Compose plugin.</li>
+            <li>A host name, such as <code>vault.example.com</code>, with a certificate from a public authority. The phone apps do not accept self-signed certificates.</li>
+            <li>An SMTP account. OwnPass mails the codes that approve a new device, so nobody can log in without working mail.</li>
+        </ul>
+
+        <h2>1. Download the files</h2>
+<pre>mkdir ownpass && cd ownpass
+base=https://github.com/ownpass/ownpass/releases/latest/download
+curl -fLO $base/docker-compose.prod.yml
+curl -fL -o .env $base/env.example</pre>
+
+        <h2>2. Fill in the settings</h2>
+        <p>Open <code>.env</code> and set your host name and mail account. Make both secrets with <code>openssl rand -hex 32</code>, then protect the file with <code>chmod 600 .env</code>.</p>
+
+        <h2>3. Start it</h2>
+        <p>Point the DNS record of your host name at the server. If ports 80 and 443 are free and reachable from the internet, this also gets a Let's Encrypt certificate:</p>
+<pre>docker compose -f docker-compose.prod.yml --profile https up -d</pre>
+        <p>If you already run a reverse proxy, leave the profile out and point the proxy at <code>127.0.0.1:8081</code>. It must set <code>X-Forwarded-For</code>.</p>
+<pre>docker compose -f docker-compose.prod.yml up -d</pre>
+
+        <h2>4. Create your account straight away</h2>
+        <p><strong>The first account that registers becomes the administrator, without an invitation.</strong> Open your address right after the first start and register. Write down the recovery key and keep it somewhere safe.</p>
+
+        <h2>Connect the apps</h2>
+        <p>In the phone apps and browser extensions, enter your address, for example <code>https://vault.example.com</code>.</p>
+
+        <h2>Update</h2>
+        <p>Back up first. Download <code>docker-compose.prod.yml</code> of the new release, keep your <code>.env</code>, then run the following. Leave out <code>--profile https</code> if you use your own proxy.</p>
+<pre>docker compose -f docker-compose.prod.yml --profile https pull
+docker compose -f docker-compose.prod.yml --profile https up -d</pre>
+
+        <h2>Back up</h2>
+        <p>Keep a database dump and your <code>.env</code> away from the server. Items in the dump are encrypted, but it holds e-mail addresses and enough to guess master passwords offline, so protect it.</p>
+<pre>docker compose -f docker-compose.prod.yml exec -T db pg_dump -U ownpass -Fc ownpass > ownpass-$(date +%F).dump</pre>
+
+        <h2>Restore into an empty installation</h2>
+<pre>docker compose -f docker-compose.prod.yml up -d db
+docker compose -f docker-compose.prod.yml exec -T db pg_restore -U ownpass -d ownpass --clean --if-exists &lt; ownpass.dump
+docker compose -f docker-compose.prod.yml up -d</pre>
+    </div>
+</section>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="brand">
+            <img src="assets/img/horizontal-reversed.svg" alt="OwnPass">
+            <p>A password manager that you run on your own server.</p>
+        </div>
+        <nav aria-label="Footer">
+            <div>
+                <h2>Product</h2>
+                <ul><li><a href="./#features">Features</a></li><li><a href="./#security">Security</a></li><li><a href="./#download">Download</a></li></ul>
+            </div>
+            <div>
+                <h2>Help</h2>
+                <ul><li><a href="install.html">Install guide</a></li><li><a href="https://github.com/ownpass/ownpass.github.io/issues">Report a problem</a></li><li><a href="privacy.html">Privacy policy</a></li></ul>
+            </div>
+            <div>
+                <h2>Project</h2>
+                <ul><li><a href="https://github.com/ownpass">Source code</a></li><li><a href="https://github.com/ownpass/ownpass/releases">Releases</a></li></ul>
+            </div>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

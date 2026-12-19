@@ -1,14 +1,155 @@
 <!DOCTYPE html>
-<html>
-  <head>
+<html lang="en">
+<head>
     <meta charset="utf-8">
-    <title>OwnPass</title>
-  </head>
-  <body>
-    <p>
-      Hopefully online very soon :-)
-      
-      We're looking for a designer: <a href="http://opensourcedesign.net/jobs/jobs2016-08-29OwnPassDesigner">http://opensourcedesign.net/jobs/jobs2016-08-29OwnPassDesigner</a>
-    </p>
-  </body>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>OwnPass: your passwords, on your own server</title>
+    <meta name="description" content="A password manager that you run on your own server, with apps for the web, Android, iOS, Chrome and Firefox.">
+    <meta property="og:title" content="OwnPass: your passwords, on your own server">
+    <meta property="og:description" content="A password manager that you run on your own server, with apps for the web, Android, iOS, Chrome and Firefox.">
+    <meta property="og:image" content="https://ownpass.github.io/assets/img/og-image.png">
+    <link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <div class="wrap">
+        <a href="./"><img src="assets/img/horizontal-colour.svg" alt="OwnPass home"></a>
+        <nav aria-label="Main">
+            <a href="./#features">Features</a>
+            <a href="./#security">Security</a>
+            <a href="./#download">Download</a>
+            <a href="install.html">Install</a>
+            <a href="https://github.com/ownpass">GitHub</a>
+        </nav>
+    </div>
+</header>
+<main>
+<div class="hero">
+    <div class="wrap">
+        <h1>Your passwords, on your own server</h1>
+        <div class="intro">
+        <p class="lead">OwnPass is a password manager that you host yourself. Your devices encrypt everything before it leaves them, so the server only keeps what it cannot read.</p>
+        <p class="actions">
+            <a class="button primary" href="install.html">Install your server</a>
+            <a class="button" href="#download">Get the apps</a>
+        </p>
+        </div>
+        <img class="shot" src="assets/img/items.png" width="2400" height="1520" alt="The OwnPass web app: item types on the left, a list of items, and the open item.">
+    </div>
+</div>
+
+<section id="features">
+    <div class="wrap">
+        <h2>Everything you need to remember, in one vault</h2>
+        <p>Use it in the web app, on your Android phone or iPhone, and in Chrome or Firefox. They all open the same vault on your server.</p>
+        <div class="features">
+            <div><h3>More than logins</h3><p>Keep bank accounts, payment cards, identity documents, secure notes, recovery codes and more. Make your own item types for everything else.</p></div>
+            <div><h3>One-time codes</h3><p>Store the setup key of a two-step login and OwnPass shows the current code next to the password.</p></div>
+            <div><h3>Share with people you trust</h3><p>Share one item with another account on your server, to view or to edit. Compare key fingerprints to be sure who receives it.</p></div>
+            <div><h3>Loyalty cards</h3><p>Save the card number and show its barcode on your phone at the till.</p></div>
+            <div><h3>Fill logins in your browser</h3><p>The Chrome and Firefox extensions fill the username and password when you ask them to. They never submit a form for you.</p></div>
+            <div><h3>Fill and unlock on your phone</h3><p>On Android and iOS, use autofill in your apps and browser, and open your vault with your fingerprint or face.</p></div>
+            <div><h3>Find things by typing</h3><p>Press Ctrl K to find an item, copy from it or add a new one without leaving the keyboard.</p></div>
+            <div><h3>For a family or a team</h3><p>Invite people by e-mail. Each person has a private vault, and each new device needs a code.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="tint">
+    <div class="wrap split">
+        <div>
+            <h2>A new password for every site</h2>
+            <p>The generator makes random passwords, passphrases of words, or sentences. Choose the length and the kinds of characters, then copy. Copied secrets are cleared from the clipboard after a short while.</p>
+        </div>
+        <img class="shot" src="assets/img/generator.png" width="2400" height="1520" loading="lazy" alt="The generator, showing a 20 character password and its strength.">
+    </div>
+</section>
+
+<section id="security">
+    <div class="wrap">
+        <h2>What the server knows</h2>
+        <p>Your master password never leaves your device. It is turned into keys with Argon2id, and your items are encrypted with AES-256-GCM, including their names, website addresses and types.</p>
+        <div class="table">
+            <table>
+                <tr><th scope="col">The server cannot read</th><th scope="col">The server does see</th></tr>
+                <tr><td>Your master password</td><td>Names and e-mail addresses of accounts</td></tr>
+                <tr><td>Item names, websites, fields and types</td><td>How many items there are, roughly how large, and when they change</td></tr>
+                <tr><td>The keys that open your items</td><td>Who shares with whom</td></tr>
+                <tr><td>Your recovery key</td><td>Devices and IP addresses</td></tr>
+            </table>
+        </div>
+        <h3 class="after-table">What encryption cannot protect you from</h3>
+        <p>The web app is delivered by your server. Someone who takes control of the server can change that app and capture what you type. The phone apps and browser extensions do not load their code from your server, so prefer them.</p>
+        <p>A weak master password can be guessed from a stolen database. Choose a long one. If you lose both it and your recovery key, nobody can restore your vault.</p>
+    </div>
+</section>
+
+<section id="download" class="tint">
+    <div class="wrap">
+        <h2>Download</h2>
+        <div class="server-step">
+            <img src="assets/img/platform-docker.svg" width="48" height="48" alt="">
+            <div>
+                <h3>First, set up your server</h3>
+                <p>It includes the web app and runs with Docker on an x86-64 Linux machine.</p>
+            </div>
+            <a class="button primary" href="install.html">Read the install guide</a>
+        </div>
+        <h3>Then connect your apps</h3>
+        <ul class="apps">
+            <li>
+                <img src="assets/img/platform-android.svg" width="40" height="40" alt="">
+                <h3>Android</h3>
+                <p>Android 9 or newer</p>
+                <a class="button" href="https://play.google.com/store/apps/details?id=io.ownpass.android">Get it on Google Play</a>
+            </li>
+            <li>
+                <img src="assets/img/platform-apple.svg" width="40" height="40" alt="">
+                <h3>iOS</h3>
+                <p>iPhone and iPad</p>
+                <a class="button" href="https://apps.apple.com/app/idAPP_ID">View in App Store</a>
+            </li>
+            <li>
+                <img src="assets/img/platform-googlechrome.svg" width="40" height="40" alt="">
+                <h3>Chrome</h3>
+                <p>Chrome 120 or newer</p>
+                <a class="button" href="https://chromewebstore.google.com/detail/ownpass/EXTENSION_ID">Add to Chrome</a>
+            </li>
+            <li>
+                <img src="assets/img/platform-firefoxbrowser.svg" width="40" height="40" alt="">
+                <h3>Firefox</h3>
+                <p>Firefox on your computer</p>
+                <a class="button" href="https://addons.mozilla.org/firefox/addon/ownpass/">Add to Firefox</a>
+            </li>
+        </ul>
+    </div>
+</section>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="brand">
+            <img src="assets/img/horizontal-reversed.svg" alt="OwnPass">
+            <p>A password manager that you run on your own server.</p>
+        </div>
+        <nav aria-label="Footer">
+            <div>
+                <h2>Product</h2>
+                <ul><li><a href="./#features">Features</a></li><li><a href="./#security">Security</a></li><li><a href="./#download">Download</a></li></ul>
+            </div>
+            <div>
+                <h2>Help</h2>
+                <ul><li><a href="install.html">Install guide</a></li><li><a href="https://github.com/ownpass/ownpass.github.io/issues">Report a problem</a></li><li><a href="privacy.html">Privacy policy</a></li></ul>
+            </div>
+            <div>
+                <h2>Project</h2>
+                <ul><li><a href="https://github.com/ownpass">Source code</a></li><li><a href="https://github.com/ownpass/ownpass/releases">Releases</a></li></ul>
+            </div>
+        </nav>
+    </div>
+</footer>
+</body>
 </html>
