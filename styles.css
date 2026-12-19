@@ -31,17 +31,42 @@ nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-weight: 500; }
 nav a { text-decoration: none; }
 nav a:hover, nav a[aria-current] { text-decoration: underline; }
 
-.hero { padding-block: 3rem 0; }
-.hero .shot { box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 38 62 / 0.3); }
-.hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.1rem); }
 .lead { font-size: 1.25rem; max-width: 52ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1em; max-width: none; }
-.intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: 3rem; }
-.intro .lead { flex: 1 1 26rem; margin: 0; }
-.intro .actions { margin: 0; }
 .button { display: inline-block; padding: 0.75rem 1.25rem; border: 2px solid var(--navy); border-radius: 8px; font-weight: 500; text-decoration: none; }
 .button.primary { background: var(--green-dark); border-color: var(--green-dark); color: var(--white); }
 .button:hover { text-decoration: underline; }
+
+/* Top of the home page: a navy header and hero. */
+.home header { background: var(--navy); color: var(--white); }
+.home header :focus-visible, .hero :focus-visible { outline-color: var(--white); }
+
+.hero {
+    --edge: max(1.25rem, (100% - 70rem) / 2);
+    display: grid;
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+    gap: 3.5rem;
+    padding: 2.5rem 0 0 var(--edge);
+    background: var(--navy);
+    color: var(--white);
+    overflow: hidden;
+}
+.hero .copy { align-self: center; padding-bottom: 4rem; }
+.hero h1 { font-size: clamp(2.75rem, 4.4vw, 3.85rem); }
+.hero .lead { margin-bottom: 2rem; }
+.hero .button { border-color: var(--white); }
+.hero .button.primary { background: var(--green); border-color: var(--green); color: var(--navy); }
+
+/* The app runs off the right and bottom edges, so it reads at a legible size. */
+.hero .window { height: clamp(26rem, 76vh, 39rem); overflow: hidden; border-radius: 14px 0 0 0; border: solid rgb(255 255 255 / 0.28); border-width: 1px 0 0 1px; }
+.hero .window img { display: block; width: max(100%, 62rem); max-width: none; }
+
+@media (max-width: 60rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 1.25rem; }
+    .hero .copy { padding: 0 1.25rem 2.5rem 0; }
+    .hero .window { height: auto; aspect-ratio: 4 / 3; }
+    .hero .window img { width: max(100%, 40rem); }
+}
 
 section { padding-block: 4.5rem; }
 .tint { background: var(--porcelain); }
