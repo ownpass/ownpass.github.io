@@ -33,7 +33,7 @@
 <div class="intro">
     <div class="wrap">
         <h1>Install your server</h1>
-        <p class="lead">You need no source code. The server runs as published Docker images with a PostgreSQL database.</p>
+        <p class="lead">You need no source code. The server runs as published Docker images. It keeps its data in SQLite, PostgreSQL or MySQL, as you choose.</p>
 
         <div class="map" role="group" aria-label="What you are setting up">
             <div class="node">
@@ -51,7 +51,7 @@
                 <ul>
                     <li>HTTPS, included or your own proxy</li>
                     <li class="core">OwnPass and the web app</li>
-                    <li>PostgreSQL</li>
+                    <li>SQLite, PostgreSQL or MySQL</li>
                 </ul>
             </div>
             <p class="link">SMTP</p>
@@ -80,6 +80,8 @@
     <pre tabindex="0"><code id="download-files">mkdir ownpass && cd ownpass
 base=https://github.com/ownpass/ownpass/releases/latest/download
 curl -fLO $base/docker-compose.prod.yml
+curl -fLO $base/docker-compose.postgres.yml
+curl -fLO $base/docker-compose.mysql.yml
 curl -fL -o .env $base/env.example
 chmod 600 .env
 sed -i "s/^DATABASE_PASSWORD=$/&amp;$(openssl rand -hex 32)/; s/^SERVER_SECRET=$/&amp;$(openssl rand -hex 32)/" .env</code></pre>
@@ -88,6 +90,14 @@ sed -i "s/^DATABASE_PASSWORD=$/&amp;$(openssl rand -hex 32)/; s/^SERVER_SECRET=$
             <li>
                 <h2>Fill in the settings</h2>
                 <p>Open <code>.env</code> and set your host name and mail account. Both secrets are already filled in by step 1.</p>
+                <h3>Choose a database</h3>
+                <p>The default is SQLite: a single file, no database server, and enough for a family or a team. For PostgreSQL or MySQL, set <code>COMPOSE_FILE</code> in <code>.env</code> to one of these lines. Leave it out for SQLite.</p>
+<figure class="term">
+    <figcaption>In .env, only for PostgreSQL or MySQL</figcaption>
+    <pre tabindex="0"><code id="choose-database">COMPOSE_FILE=docker-compose.prod.yml:docker-compose.postgres.yml
+COMPOSE_FILE=docker-compose.prod.yml:docker-compose.mysql.yml</code></pre>
+</figure>
+                <p class="warning"><strong>Choose now.</strong> Nothing moves the data from one database to another later.</p>
             </li>
             <li>
                 <h2>Start it</h2>
@@ -96,13 +106,13 @@ sed -i "s/^DATABASE_PASSWORD=$/&amp;$(openssl rand -hex 32)/; s/^SERVER_SECRET=$
                 <p>If ports 80 and 443 are free and reachable from the internet, this also gets a Let's Encrypt certificate.</p>
 <figure class="term">
     <figcaption>On your server</figcaption>
-    <pre tabindex="0"><code id="start-https">docker compose -f docker-compose.prod.yml --profile https up -d</code></pre>
+    <pre tabindex="0"><code id="start-https">docker compose --profile https up -d</code></pre>
 </figure>
                 <h3>Behind your own reverse proxy</h3>
                 <p>Leave the profile out and point the proxy at <code>127.0.0.1:8081</code>. It must set <code>X-Forwarded-For</code>.</p>
 <figure class="term">
     <figcaption>On your server</figcaption>
-    <pre tabindex="0"><code id="start-proxy">docker compose -f docker-compose.prod.yml up -d</code></pre>
+    <pre tabindex="0"><code id="start-proxy">docker compose up -d</code></pre>
 </figure>
             </li>
             <li>
@@ -111,12 +121,23 @@ sed -i "s/^DATABASE_PASSWORD=$/&amp;$(openssl rand -hex 32)/; s/^SERVER_SECRET=$
             </li>
             <li>
                 <h2>Set up backups</h2>
-                <p>In the same folder, run this once. It dumps the database every night at 03:00 and keeps the last seven days.</p>
+                <p>In the same folder, run the line for your database once. It copies the database every night at 03:00 and keeps the last seven days.</p>
+                <h3>SQLite</h3>
 <figure class="term">
     <figcaption>On your server</figcaption>
-    <pre tabindex="0"><code id="schedule-backup">(crontab -l 2&gt;/dev/null; echo "0 3 * * * cd $PWD &amp;&amp; umask 077 &amp;&amp; docker compose -f docker-compose.prod.yml exec -T db pg_dump -U ownpass -Fc ownpass &gt; ownpass.tmp &amp;&amp; mv ownpass.tmp ownpass-\$(date +\%u).dump") | crontab -</code></pre>
+    <pre tabindex="0"><code id="schedule-backup-sqlite">(crontab -l 2&gt;/dev/null; echo "0 3 * * * cd $PWD &amp;&amp; umask 077 &amp;&amp; docker compose exec -T -u www-data api php bin/backup &gt; ownpass.tmp &amp;&amp; mv ownpass.tmp ownpass-\$(date +\%u).sqlite") | crontab -</code></pre>
 </figure>
-                <p>A backup on the same server is lost with it, so also copy the <code>.dump</code> files and your <code>.env</code> to another machine regularly.</p>
+                <h3>PostgreSQL</h3>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code id="schedule-backup-postgres">(crontab -l 2&gt;/dev/null; echo "0 3 * * * cd $PWD &amp;&amp; umask 077 &amp;&amp; docker compose exec -T db pg_dump -U ownpass -Fc ownpass &gt; ownpass.tmp &amp;&amp; mv ownpass.tmp ownpass-\$(date +\%u).dump") | crontab -</code></pre>
+</figure>
+                <h3>MySQL</h3>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code id="schedule-backup-mysql">(crontab -l 2&gt;/dev/null; echo "0 3 * * * cd $PWD &amp;&amp; umask 077 &amp;&amp; docker compose exec -T db sh -c 'MYSQL_PWD=\$MYSQL_PASSWORD mysqldump -u ownpass --single-transaction --no-tablespaces ownpass' &gt; ownpass.tmp &amp;&amp; mv ownpass.tmp ownpass-\$(date +\%u).sql") | crontab -</code></pre>
+</figure>
+                <p>A backup on the same server is lost with it, so also copy the backup files and your <code>.env</code> to another machine regularly.</p>
             </li>
         </ol>
 

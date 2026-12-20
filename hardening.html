@@ -153,9 +153,9 @@ PermitRootLogin no</code></pre>
 <h2 id="8-watch-it">8. Watch it</h2>
 <ul>
     <li><strong>Is it up?</strong> Check <code>https://vault.example.com/v1/server</code> every few minutes from outside, with a free monitoring service or your own script, and have it tell you when the answer or the certificate fails.</li>
-    <li><strong>Is it healthy?</strong> Look at the log from time to time: <code>docker compose -f docker-compose.prod.yml logs --since 24h api</code>. Many failed logins or many answers of 429 (too many requests) mean someone is guessing.</li>
+    <li><strong>Is it healthy?</strong> Look at the log from time to time: <code>docker compose logs --since 24h api</code>. Many failed logins or many answers of 429 (too many requests) mean someone is guessing.</li>
     <li><strong>Is there room?</strong> Watch disk space, because a full disk stops the database.</li>
-    <li><strong>Is it backed up?</strong> Look at the date of the newest dump away from the server.</li>
+    <li><strong>Is it backed up?</strong> Look at the date of the newest backup away from the server.</li>
 </ul>
 
 <h2 id="checklist">Checklist</h2>
@@ -168,7 +168,7 @@ PermitRootLogin no</code></pre>
 <li><label><input type="checkbox"><span>The proxy sets <code>X-Forwarded-For</code> itself</span></label></li>
 <li><label><input type="checkbox"><span><code>.env</code> is mode 600 and backed up away from the server</span></label></li>
 <li><label><input type="checkbox"><span>The first account is registered, and everyone has two-step verification</span></label></li>
-<li><label><input type="checkbox"><span>Nightly dump, an off-site copy, and a restore you have tested</span></label></li>
+<li><label><input type="checkbox"><span>Nightly backup, an off-site copy, and a restore you have tested</span></label></li>
 <li><label><input type="checkbox"><span>Monitoring on the address, the certificate and the disk</span></label></li>
 </ul>
 <nav class="pn" aria-label="Next and previous page"><a class="prev" href="maintenance.html"><span>Previous</span>Updates and backups</a><a class="next" href="security.html"><span>Next</span>Security and threat model</a></nav>
