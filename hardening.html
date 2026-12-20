@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Hardening the server | OwnPass</title>
+    <meta name="description" content="Practical steps to lock down the machine that runs your OwnPass server.">
+    <meta property="og:title" content="Hardening the server | OwnPass">
+    <meta property="og:description" content="Practical steps to lock down the machine that runs your OwnPass server.">
+    <meta property="og:image" content="https://ownpass.github.io/assets/img/og-image.png">
+    <link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="install.js" defer></script>
+</head>
+<body class="install docs">
+<header>
+    <div class="wrap">
+        <a href="./"><img src="assets/img/horizontal-reversed.svg" alt="OwnPass home"></a>
+        <nav aria-label="Main">
+            <a href="./#features">Features</a>
+            <a href="./#security">Security</a>
+            <a href="./#download">Download</a>
+            <a href="install.html">Install</a>
+            <a href="docs.html" aria-current="page">Docs</a>
+            <a href="https://github.com/ownpass">GitHub</a>
+        </nav>
+    </div>
+</header>
+<main>
+<div class="intro">
+    <div class="wrap">
+        <h1>Hardening the server</h1>
+        <p class="lead">OwnPass encrypts your items before they reach the server, so a break-in does not hand over your passwords. The server still decides who can log in and which web app you receive, so it deserves care.</p>
+    </div>
+</div>
+<section>
+    <div class="wrap column">
+<p>Do these in order of impact. The checklist at the end collects them.</p>
+
+<h2>1. Expose as little as possible</h2>
+<p>The bundled setup already publishes very little: the database and the API have no published ports, and only the web container (on <code>127.0.0.1:8081</code>, for your own proxy) or Caddy (80 and 443) listens. Keep it that way:</p>
+<ul>
+    <li>Do not add <code>ports:</code> to the <code>db</code> or <code>api</code> services.</li>
+    <li>Do not change <code>WEB_BIND</code> to <code>0.0.0.0</code> unless a firewall elsewhere in front of the machine protects the port. Plain HTTP must never reach the internet.</li>
+</ul>
+<p class="warning"><strong>Docker bypasses most host firewalls.</strong> A port published by Docker is reachable even when <code>ufw</code> or <code>firewalld</code> says it is closed. A firewall on the machine is still a good second layer, but the real protection is not publishing the port.</p>
+<p>Check what listens:</p>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code>ss -tlnp</code></pre>
+</figure>
+
+<p>You should see SSH, 80 and 443 (or only your proxy's ports, and <code>127.0.0.1:8081</code>), and nothing else.</p>
+
+<h2>2. A firewall on the machine</h2>
+<p>Allow SSH, 80 and 443, and nothing else coming in. With <code>ufw</code> on Debian or Ubuntu:</p>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code>sudo ufw default deny incoming
+sudo ufw allow OpenSSH
+sudo ufw allow 80,443/tcp
+sudo ufw enable</code></pre>
+</figure>
+
+<p>If your hosting provider has a network firewall, set the same rules there too. That one is not bypassed by Docker. Port 80 is needed for the Let's Encrypt certificate, and it only redirects.</p>
+
+<h2>3. SSH</h2>
+<ul>
+    <li>Log in with keys only and never as <code>root</code>.</li>
+    <li>Add <code>fail2ban</code> or the equivalent, or move SSH off the public internet (a VPN, or an allow list at the provider).</li>
+</ul>
+<figure class="term">
+    <figcaption>Then reload the SSH service</figcaption>
+    <pre tabindex="0"><code># /etc/ssh/sshd_config.d/10-hardening.conf
+PasswordAuthentication no
+PermitRootLogin no</code></pre>
+</figure>
+
+<p>Anyone in the <code>docker</code> group is effectively <code>root</code> on the machine. Keep that group short.</p>
+
+<h2>4. Keep the machine current</h2>
+<ul>
+    <li>Turn on automatic security updates (<code>unattended-upgrades</code> on Debian and Ubuntu, <code>dnf-automatic</code> on Fedora and RHEL), and reboot after kernel updates.</li>
+    <li>Update OwnPass itself: see <a href="maintenance.html">updates and backups</a>. The images are rebuilt for every release, so operating system fixes inside them arrive with the next one.</li>
+    <li>Run nothing else on this machine that you do not need, especially nothing that holds other people's data.</li>
+</ul>
+
+<h2>5. HTTPS</h2>
+<ul>
+    <li>Use a certificate from a public authority. The phone apps do not accept self-signed certificates.</li>
+    <li>Send <code>Strict-Transport-Security</code> (HSTS), so browsers never try plain HTTP. <strong>The bundled Caddy does not send it.</strong> Check what you send: <code>curl -sI https://vault.example.com | grep -i strict</code>. With your own proxy, add the header there.</li>
+</ul>
+<p>With the bundled Caddy, add one option to the <code>command</code> of the <code>caddy</code> service in <code>docker-compose.prod.yml</code>, then run the <code>up -d</code> command again. Do this only once HTTPS works, because browsers remember HSTS for the whole period (here a year). A new release replaces the file, so add it again after an update.</p>
+<figure class="term">
+    <figcaption>The command line of the caddy service</figcaption>
+    <pre tabindex="0"><code>caddy reverse-proxy --from ${DOMAIN:?set DOMAIN in .env} --to web:80 --header-down "Strict-Transport-Security: max-age=31536000"</code></pre>
+</figure>
+
+<ul>
+    <li>Keep renewal working. An expired certificate locks every user out. Watch the expiry date from outside (see monitoring below).</li>
+</ul>
+
+<h2>6. Behind your own proxy</h2>
+<ul>
+    <li>OwnPass limits login attempts per address, so it needs the real address of each visitor. The proxy must set <code>X-Forwarded-For</code> from the connection itself, not copy what the visitor sent. Otherwise every visitor looks the same, and the limits either block everyone or nobody.</li>
+    <li>The proxy and the containers must share the Docker network (<code>OWNPASS_SUBNET</code>), because only that network is trusted to provide the header.</li>
+    <li>Do not publish the web container on any address other than the one your proxy uses.</li>
+</ul>
+
+<h2>7. Secrets and mail</h2>
+<ul>
+    <li><code>.env</code> is readable only by you (<code>chmod 600 .env</code>), is never committed to git, and exists as a backup somewhere safe.</li>
+    <li>Use a mail account only for OwnPass. A new device is approved with a code that is mailed to the account's address, so <strong>whoever can read someone's mailbox also receives their codes</strong>. Tell people to protect their mailbox with two-step verification too, and to turn on the two-step verification of OwnPass itself (an authenticator app), which does not depend on mail.</li>
+    <li>Registration is by invitation only, except for the very first account. Register that one immediately after the first start.</li>
+</ul>
+
+<h2>8. Watch it</h2>
+<ul>
+    <li><strong>Is it up?</strong> Check <code>https://vault.example.com/v1/server</code> every few minutes from outside, with a free monitoring service or your own script, and have it tell you when the answer or the certificate fails.</li>
+    <li><strong>Is it healthy?</strong> Look at the log from time to time: <code>docker compose -f docker-compose.prod.yml logs --since 24h api</code>. Many failed logins or many answers of 429 (too many requests) mean someone is guessing.</li>
+    <li><strong>Is there room?</strong> Watch disk space, because a full disk stops the database.</li>
+    <li><strong>Is it backed up?</strong> Look at the date of the newest dump away from the server.</li>
+</ul>
+
+<h2>Checklist</h2>
+<div class="table">
+<table>
+    <tr><th scope="col">Done</th><th scope="col">Item</th></tr>
+    <tr><td>&#9744;</td><td>Only SSH, 80 and 443 (or your proxy's ports) are open, from outside as well as with <code>ss -tlnp</code></td></tr>
+    <tr><td>&#9744;</td><td>No <code>ports:</code> on <code>db</code> or <code>api</code>, and <code>WEB_BIND</code> is still <code>127.0.0.1:8081</code> or protected</td></tr>
+    <tr><td>&#9744;</td><td>SSH with keys only, no root login, and a short <code>docker</code> group</td></tr>
+    <tr><td>&#9744;</td><td>Automatic security updates, and a habit of updating OwnPass</td></tr>
+    <tr><td>&#9744;</td><td>HTTPS with HSTS and a working renewal</td></tr>
+    <tr><td>&#9744;</td><td>The proxy sets <code>X-Forwarded-For</code> itself</td></tr>
+    <tr><td>&#9744;</td><td><code>.env</code> is mode 600 and backed up away from the server</td></tr>
+    <tr><td>&#9744;</td><td>The first account is registered, and everyone has two-step verification</td></tr>
+    <tr><td>&#9744;</td><td>Nightly dump, an off-site copy, and a restore you have tested</td></tr>
+    <tr><td>&#9744;</td><td>Monitoring on the address, the certificate and the disk</td></tr>
+</table>
+</div>
+    </div>
+</section>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="brand">
+            <img src="assets/img/horizontal-reversed.svg" alt="OwnPass">
+            <p>A password manager that you run on your own server.</p>
+        </div>
+        <nav aria-label="Footer">
+            <div>
+                <h2>Product</h2>
+                <ul><li><a href="./#features">Features</a></li><li><a href="./#security">Security</a></li><li><a href="./#download">Download</a></li></ul>
+            </div>
+            <div>
+                <h2>Help</h2>
+                <ul><li><a href="install.html">Install guide</a></li><li><a href="docs.html">Documentation</a></li><li><a href="https://github.com/ownpass/ownpass.github.io/issues">Report a problem</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="https://github.com/ownpass/.github/security/advisories/new">Report a security problem</a></li></ul>
+            </div>
+            <div>
+                <h2>Project</h2>
+                <ul><li><a href="https://github.com/ownpass">Source code</a></li><li><a href="https://github.com/ownpass/ownpass/releases">Releases</a></li><li><a href="https://github.com/ownpass/brand-kit">Brand kit</a></li></ul>
+            </div>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Security and threat model | OwnPass</title>
+    <meta name="description" content="What OwnPass protects, from whom, and what it cannot protect you from.">
+    <meta property="og:title" content="Security and threat model | OwnPass">
+    <meta property="og:description" content="What OwnPass protects, from whom, and what it cannot protect you from.">
+    <meta property="og:image" content="https://ownpass.github.io/assets/img/og-image.png">
+    <link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="install.js" defer></script>
+</head>
+<body class="install docs">
+<header>
+    <div class="wrap">
+        <a href="./"><img src="assets/img/horizontal-reversed.svg" alt="OwnPass home"></a>
+        <nav aria-label="Main">
+            <a href="./#features">Features</a>
+            <a href="./#security">Security</a>
+            <a href="./#download">Download</a>
+            <a href="install.html">Install</a>
+            <a href="docs.html" aria-current="page">Docs</a>
+            <a href="https://github.com/ownpass">GitHub</a>
+        </nav>
+    </div>
+</header>
+<main>
+<div class="intro">
+    <div class="wrap">
+        <h1>Security and threat model</h1>
+        <p class="lead">A password manager asks for a lot of trust. This page says what that trust rests on, who the design guards against, and where it stops.</p>
+    </div>
+</div>
+<section>
+    <div class="wrap column">
+<h2>The idea in one paragraph</h2>
+<p>Everything is encrypted on your device before it is sent. Your master password is turned into keys with Argon2id, and your items are encrypted with AES-256-GCM, including their names, websites and types. The server stores ciphertext and a login key from which it cannot decrypt anything. So the server is useful to attackers mainly for what it controls, not for what it holds.</p>
+
+<h2>Who the design guards against</h2>
+<div class="table">
+<table>
+    <tr><th scope="col">If this happens</th><th scope="col">What the attacker gets</th><th scope="col">What protects you</th></tr>
+    <tr><td><strong>Your database or a backup is stolen</strong></td><td>Encrypted items, e-mail addresses and names, who shares with whom, devices and IP addresses. Not your items, and no working login. They can guess master passwords offline.</td><td>Argon2id on your device and again on the server. A long master password. Treat the dump like a secret.</td></tr>
+    <tr><td><strong>Someone breaks into the server for a while</strong></td><td>Everything above, plus the login key of every user who logs in during that time, which lets them act as that user on the server. They can delete records, hide changes or serve older versions. They still cannot read items.</td><td>Device approval and two-step verification still apply. Devices that synced before notice rollbacks. See hardening, and the recovery steps for a hacked server.</td></tr>
+    <tr><td><strong>The server administrator turns bad</strong></td><td>The same as a break-in. An administrator can also invite or block accounts.</td><td>Run the server yourself, or trust the person who does. Shared items only reach people you share with, if you check their key.</td></tr>
+    <tr><td><strong>Someone listens on the network</strong></td><td>Encrypted traffic only.</td><td>HTTPS, and the apps refuse a certificate that is not valid.</td></tr>
+    <tr><td><strong>Someone guesses passwords online</strong></td><td>Nothing, in practice.</td><td>Limits per address and per account, a code mailed to approve each new device, and optional two-step verification.</td></tr>
+    <tr><td><strong>A phone or laptop is stolen</strong></td><td>A locked vault, which is encrypted and needs your password.</td><td>Auto-lock (by default 15 minutes without activity in the web app and extension, one minute in the background on Android) and a screen lock on the device. Forget the device in your account afterwards.</td></tr>
+    <tr><td><strong>You are tricked on a look-alike page</strong></td><td>Whatever you type there.</td><td>The apps only talk to the server address you entered. Check the address bar before typing a master password.</td></tr>
+</table>
+</div>
+
+<h2>What you must do yourself</h2>
+<p>Encryption cannot do these for you:</p>
+<ul>
+    <li><strong>Choose a long master password.</strong> A passphrase of four or five random words beats a short complicated one. The web app can make one for you. Use it nowhere else.</li>
+    <li><strong>Store the recovery key offline.</strong> Print it or write it down and put it somewhere safe. It is shown once. Without the master password and the recovery key, nobody can open your vault, and an administrator cannot reset it. That is on purpose.</li>
+    <li><strong>Turn on two-step verification</strong> in your profile, and keep the backup codes apart from your phone.</li>
+    <li><strong>Prefer the apps over the web app.</strong> See below.</li>
+    <li><strong>Keep your devices clean and updated.</strong> Software that can read your screen or keyboard, or a browser page that has been tampered with, sees what you see after you unlock.</li>
+    <li><strong>Protect your mailbox.</strong> It receives the codes that approve new devices.</li>
+</ul>
+
+<h2>What OwnPass cannot protect you from</h2>
+<p>Better to know these now than to learn them later.</p>
+<ul>
+    <li><strong>The web app is served by your server.</strong> Whoever controls the server can change that app and capture what you type. The phone apps and browser extensions do not load their code from your server, so use them for daily work, and keep the web app for administration and for places where you cannot install anything.</li>
+    <li><strong>A compromised device.</strong> Malware on the device where you unlock your vault sees the vault. Auto-lock narrows the window. It does not close it.</li>
+    <li><strong>A server that lies from the very first day.</strong> Records can be rolled back or hidden. A device that has synced before warns you when that happens, but a new device cannot know what it never saw.</li>
+    <li><strong>The login key can be replayed by a live malicious server.</strong> A newer login method that avoids this (OPAQUE) is planned, but is not there yet.</li>
+    <li><strong>Sharing relies on first use.</strong> When you first share with someone, you trust the key the server shows you. Compare the fingerprint with the other person if it matters.</li>
+    <li><strong>What the server can see.</strong> Names and e-mail addresses, how many items and when they change, who shares with whom, and device addresses.</li>
+    <li><strong>Young software.</strong> The cryptography specification is still a draft. Update often, and read the release notes.</li>
+</ul>
+
+<h2>How logging in is protected</h2>
+<ul>
+    <li>A new device must be approved with a code mailed to the account. The code has a few attempts and then stops working.</li>
+    <li>Sessions are short. An access token lasts 15 minutes, a refresh token 30 days and is replaced every time it is used, so a stolen copy that is used twice gives itself away. Changing your password ends your other sessions.</li>
+    <li>The server stores only a hash of the login key, and never the login key itself.</li>
+    <li>Asking whether an e-mail address has an account gives the same answer in the same time, whether it does or not.</li>
+</ul>
+<p>The server also limits how often things can be tried, per address, per e-mail address or per account, in a window of 15 minutes (login, 2FA codes and account recovery) or an hour (registering, new devices):</p>
+<div class="table">
+<table>
+    <tr><th scope="col">Action</th><th scope="col">Limit</th></tr>
+    <tr><td>Logging in</td><td>10 for one e-mail address and 60 from one address, in 15 minutes</td></tr>
+    <tr><td>Two-step verification codes</td><td>10 for one account and 60 from one address, in 15 minutes</td></tr>
+    <tr><td>Account recovery</td><td>5 for one e-mail address and 30 from one address, in 15 minutes</td></tr>
+    <tr><td>Registering</td><td>10 from one address, in an hour</td></tr>
+    <tr><td>Adding a new device</td><td>10 per account per hour</td></tr>
+</table>
+</div>
+<p>Someone who knows an e-mail address can use up its login attempts and lock that person out for the rest of the window. That is the price of limiting guessing. It passes by itself.</p>
+
+<h2>More</h2>
+<ul>
+    <li>The full design, including every key and format, is in the cryptography specification (<code>crypto-spec.md</code> in the <code>ownpass/docs</code> repository).</li>
+    <li>Found a weakness? Report it privately through <a href="https://github.com/ownpass/.github/security/advisories/new">GitHub security advisories</a>, not in a public issue.</li>
+    <li>Next: <a href="hardening.html">harden your server</a>.</li>
+</ul>
+    </div>
+</section>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="brand">
+            <img src="assets/img/horizontal-reversed.svg" alt="OwnPass">
+            <p>A password manager that you run on your own server.</p>
+        </div>
+        <nav aria-label="Footer">
+            <div>
+                <h2>Product</h2>
+                <ul><li><a href="./#features">Features</a></li><li><a href="./#security">Security</a></li><li><a href="./#download">Download</a></li></ul>
+            </div>
+            <div>
+                <h2>Help</h2>
+                <ul><li><a href="install.html">Install guide</a></li><li><a href="docs.html">Documentation</a></li><li><a href="https://github.com/ownpass/ownpass.github.io/issues">Report a problem</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="https://github.com/ownpass/.github/security/advisories/new">Report a security problem</a></li></ul>
+            </div>
+            <div>
+                <h2>Project</h2>
+                <ul><li><a href="https://github.com/ownpass">Source code</a></li><li><a href="https://github.com/ownpass/ownpass/releases">Releases</a></li><li><a href="https://github.com/ownpass/brand-kit">Brand kit</a></li></ul>
+            </div>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

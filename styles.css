@@ -165,3 +165,16 @@ footer nav a:hover { text-decoration: underline; }
 .install .tint :not(pre) > code, .install .warning code { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
 .install .intro code { background: rgb(255 255 255 / 0.14); }
 .install p code { white-space: nowrap; }
+
+/* Documentation pages share the install page's navy top. */
+.docs .intro { padding-block: 2.5rem 3.5rem; }
+.docs .intro .lead { margin-bottom: 0; }
+.docs h2 { margin-top: 2.5rem; font-size: 1.7rem; }
+.docs .column > :first-child, .docs .column > h2:first-child { margin-top: 0; }
+.doclist { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.doclist li { padding-top: 1rem; border-top: 3px solid var(--green); }
+.doclist h2 { margin: 0 0 0.3em; font-size: 1.4rem; }
+.doclist p { margin: 0; }
+.plain { padding-left: 1.4rem; }
+.plain li { margin-bottom: 0.4rem; }
+.docs .column ul:not(.doclist) li { margin-bottom: 0.4rem; }
