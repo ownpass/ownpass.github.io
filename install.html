@@ -13,11 +13,12 @@
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
+    <script src="install.js" defer></script>
 </head>
-<body>
+<body class="install">
 <header>
     <div class="wrap">
-        <a href="./"><img src="assets/img/horizontal-colour.svg" alt="OwnPass home"></a>
+        <a href="./"><img src="assets/img/horizontal-reversed.svg" alt="OwnPass home"></a>
         <nav aria-label="Main">
             <a href="./#features">Features</a>
             <a href="./#security">Security</a>
@@ -28,52 +29,128 @@
     </div>
 </header>
 <main>
-<section>
-    <div class="wrap guide">
+<div class="intro">
+    <div class="wrap">
         <h1>Install your server</h1>
-        <p>You need no source code. The server runs as published Docker images with a PostgreSQL database.</p>
+        <p class="lead">You need no source code. The server runs as published Docker images with a PostgreSQL database.</p>
 
+        <div class="map" role="group" aria-label="What you are setting up">
+            <div class="node">
+                <p class="icons">
+                    <img src="assets/img/platform-android.svg" width="28" height="28" alt="">
+                    <img src="assets/img/platform-apple.svg" width="28" height="28" alt="">
+                    <img src="assets/img/platform-googlechrome.svg" width="28" height="28" alt="">
+                    <img src="assets/img/platform-firefoxbrowser.svg" width="28" height="28" alt="">
+                </p>
+                <p><strong>Your apps and browser</strong></p>
+            </div>
+            <p class="link">HTTPS</p>
+            <div class="server">
+                <p><strong>Your server</strong> <code>vault.example.com</code></p>
+                <ul>
+                    <li>HTTPS, included or your own proxy</li>
+                    <li class="core">OwnPass and the web app</li>
+                    <li>PostgreSQL</li>
+                </ul>
+            </div>
+            <p class="link">SMTP</p>
+            <div class="node">
+                <p><strong>Your mail account</strong></p>
+                <p>Sends the codes that approve new devices</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section>
+    <div class="wrap column">
         <h2>What you need</h2>
-        <ul>
-            <li>A Linux server (x86-64) with Docker Engine and the Compose plugin.</li>
-            <li>A host name, such as <code>vault.example.com</code>, with a certificate from a public authority. The phone apps do not accept self-signed certificates.</li>
-            <li>An SMTP account. OwnPass mails the codes that approve a new device, so nobody can log in without working mail.</li>
+        <ul class="needs">
+            <li><h3>A Linux server</h3><p>x86-64, with Docker Engine and the Compose plugin.</p></li>
+            <li><h3>A host name</h3><p>Such as <code>vault.example.com</code>, with a certificate from a public authority. The phone apps do not accept self-signed certificates.</p></li>
+            <li><h3>An SMTP account</h3><p>OwnPass mails the codes that approve a new device, so nobody can log in without working mail.</p></li>
         </ul>
 
-        <h2>1. Download the files</h2>
-<pre>mkdir ownpass && cd ownpass
+        <ol class="steps">
+            <li>
+                <h2>Download the files</h2>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code id="download-files">mkdir ownpass && cd ownpass
 base=https://github.com/ownpass/ownpass/releases/latest/download
 curl -fLO $base/docker-compose.prod.yml
-curl -fL -o .env $base/env.example</pre>
-
-        <h2>2. Fill in the settings</h2>
-        <p>Open <code>.env</code> and set your host name and mail account. Make both secrets with <code>openssl rand -hex 32</code>, then protect the file with <code>chmod 600 .env</code>.</p>
-
-        <h2>3. Start it</h2>
-        <p>Point the DNS record of your host name at the server. If ports 80 and 443 are free and reachable from the internet, this also gets a Let's Encrypt certificate:</p>
-<pre>docker compose -f docker-compose.prod.yml --profile https up -d</pre>
-        <p>If you already run a reverse proxy, leave the profile out and point the proxy at <code>127.0.0.1:8081</code>. It must set <code>X-Forwarded-For</code>.</p>
-<pre>docker compose -f docker-compose.prod.yml up -d</pre>
-
-        <h2>4. Create your account straight away</h2>
-        <p><strong>The first account that registers becomes the administrator, without an invitation.</strong> Open your address right after the first start and register. Write down the recovery key and keep it somewhere safe.</p>
+curl -fL -o .env $base/env.example
+chmod 600 .env
+sed -i "s/^DATABASE_PASSWORD=$/&amp;$(openssl rand -hex 32)/; s/^SERVER_SECRET=$/&amp;$(openssl rand -hex 32)/" .env</code></pre>
+</figure>
+            </li>
+            <li>
+                <h2>Fill in the settings</h2>
+                <p>Open <code>.env</code> and set your host name and mail account. Both secrets are already filled in by step 1.</p>
+            </li>
+            <li>
+                <h2>Start it</h2>
+                <p>Point the DNS record of your host name at the server. Then choose one of the two.</p>
+                <h3>With HTTPS included</h3>
+                <p>If ports 80 and 443 are free and reachable from the internet, this also gets a Let's Encrypt certificate.</p>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code id="start-https">docker compose -f docker-compose.prod.yml --profile https up -d</code></pre>
+</figure>
+                <h3>Behind your own reverse proxy</h3>
+                <p>Leave the profile out and point the proxy at <code>127.0.0.1:8081</code>. It must set <code>X-Forwarded-For</code>.</p>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code id="start-proxy">docker compose -f docker-compose.prod.yml up -d</code></pre>
+</figure>
+            </li>
+            <li>
+                <h2>Create your account straight away</h2>
+                <p class="warning"><strong>The first account that registers becomes the administrator, without an invitation.</strong> Open your address right after the first start and register. Write down the recovery key and keep it somewhere safe.</p>
+            </li>
+            <li>
+                <h2>Set up backups</h2>
+                <p>In the same folder, run this once. It dumps the database every night at 03:00 and keeps the last seven days.</p>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code id="schedule-backup">(crontab -l 2&gt;/dev/null; echo "0 3 * * * cd $PWD &amp;&amp; umask 077 &amp;&amp; docker compose -f docker-compose.prod.yml exec -T db pg_dump -U ownpass -Fc ownpass &gt; ownpass.tmp &amp;&amp; mv ownpass.tmp ownpass-\$(date +\%u).dump") | crontab -</code></pre>
+</figure>
+                <p>A backup on the same server is lost with it, so also copy the <code>.dump</code> files and your <code>.env</code> to another machine regularly.</p>
+            </li>
+        </ol>
 
         <h2>Connect the apps</h2>
         <p>In the phone apps and browser extensions, enter your address, for example <code>https://vault.example.com</code>.</p>
+        <p><a class="button" href="./#download">Get the apps</a></p>
+    </div>
+</section>
 
-        <h2>Update</h2>
+<section class="tint">
+    <div class="wrap column">
+        <h2>Looking after your server</h2>
+
+        <h3>Update</h3>
         <p>Back up first. Download <code>docker-compose.prod.yml</code> of the new release, keep your <code>.env</code>, then run the following. Leave out <code>--profile https</code> if you use your own proxy.</p>
-<pre>docker compose -f docker-compose.prod.yml --profile https pull
-docker compose -f docker-compose.prod.yml --profile https up -d</pre>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code id="update">docker compose -f docker-compose.prod.yml --profile https pull
+docker compose -f docker-compose.prod.yml --profile https up -d</code></pre>
+</figure>
 
-        <h2>Back up</h2>
+        <h3>Back up</h3>
         <p>Keep a database dump and your <code>.env</code> away from the server. Items in the dump are encrypted, but it holds e-mail addresses and enough to guess master passwords offline, so protect it.</p>
-<pre>docker compose -f docker-compose.prod.yml exec -T db pg_dump -U ownpass -Fc ownpass > ownpass-$(date +%F).dump</pre>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code id="backup">docker compose -f docker-compose.prod.yml exec -T db pg_dump -U ownpass -Fc ownpass > ownpass-$(date +%F).dump</code></pre>
+</figure>
 
-        <h2>Restore into an empty installation</h2>
-<pre>docker compose -f docker-compose.prod.yml up -d db
+        <h3>Restore into an empty installation</h3>
+<figure class="term">
+    <figcaption>On your server</figcaption>
+    <pre tabindex="0"><code id="restore">docker compose -f docker-compose.prod.yml up -d db
 docker compose -f docker-compose.prod.yml exec -T db pg_restore -U ownpass -d ownpass --clean --if-exists &lt; ownpass.dump
-docker compose -f docker-compose.prod.yml up -d</pre>
+docker compose -f docker-compose.prod.yml up -d</code></pre>
+</figure>
     </div>
 </section>
 </main>

@@ -37,9 +37,9 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; }
 .button.primary { background: var(--green-dark); border-color: var(--green-dark); color: var(--white); }
 .button:hover { text-decoration: underline; }
 
-/* Top of the home page: a navy header and hero. */
-.home header { background: var(--navy); color: var(--white); }
-.home header :focus-visible, .hero :focus-visible { outline-color: var(--white); }
+/* Home and install pages: a navy header and top. */
+.home header, .install header { background: var(--navy); color: var(--white); }
+.home header :focus-visible, .install header :focus-visible, .hero :focus-visible, .intro :focus-visible { outline-color: var(--white); }
 
 .hero {
     --edge: max(1.25rem, (100% - 70rem) / 2);
@@ -111,3 +111,57 @@ footer nav a:hover { text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .after-table { margin-top: 2.5rem; }
+
+/* Install page */
+.intro { padding-block: 2.5rem 4rem; background: var(--navy); color: var(--white); }
+.intro .lead { margin-bottom: 3rem; }
+
+/* What you are setting up: apps, server and mail, joined by the protocol between them. */
+.map { display: grid; grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1.35fr) 5rem minmax(0, 1fr); align-items: center; }
+.map p { margin: 0; }
+.node { text-align: center; }
+.icons { display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 0.75rem !important; }
+.icons img { padding: 5px; width: 38px; height: 38px; background: var(--white); border-radius: 8px; }
+.link { align-self: center; border-bottom: 2px dashed var(--green); text-align: center; font: 400 0.8rem/2 var(--mono); }
+.server { padding: 1.25rem; border: 2px solid var(--green); border-radius: 14px; }
+.server > p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+.server ul { display: grid; gap: 0.5rem; margin: 1rem 0 0; padding: 0; list-style: none; text-align: center; }
+.server li { padding: 0.6rem; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 8px; }
+.server li.core { background: var(--green); border-color: var(--green); color: var(--navy); font-weight: 700; }
+
+@media (max-width: 52rem) {
+    .map { grid-template-columns: minmax(0, 1fr); }
+    .link { justify-self: center; width: auto; margin-block: 0.5rem !important; padding-left: 0.75rem; border: 0; border-left: 2px dashed var(--green); line-height: 3; }
+}
+
+.column { max-width: 52rem; }
+.needs { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem; margin: 0 0 4rem; padding: 0; list-style: none; }
+.needs li { padding-top: 1rem; border-top: 3px solid var(--green); }
+.needs p { margin: 0; }
+
+/* The four steps, numbered along one line. */
+.steps { margin: 0 0 3rem; padding: 0; list-style: none; counter-reset: step; }
+.steps > li { position: relative; max-width: none; min-width: 0; padding: 0 0 3rem 4.25rem; counter-increment: step; }
+.steps > li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--navy); color: var(--white); font: 700 1.25rem var(--display); }
+.steps > li:not(:last-child)::after { content: ''; position: absolute; top: 3.25rem; bottom: 0.5rem; left: calc(1.375rem - 1px); border-left: 2px solid var(--line); }
+.steps h2 { margin: 0 0 0.6em; padding-top: 0.45rem; font-size: 1.6rem; }
+.steps h3 { margin-top: 1.5rem; }
+.warning { padding: 1.25rem 1.5rem; background: #fff6dd; border-left: 4px solid #d99a00; border-radius: 0 8px 8px 0; }
+@media (max-width: 36rem) {
+    .steps > li { padding-left: 0; }
+    .steps > li::before { position: static; margin-bottom: 0.75rem; }
+    .steps > li::after { display: none; }
+}
+
+.term { margin: 0 0 1.5rem; border-radius: 10px; background: var(--navy); color: var(--white); }
+.term figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; padding: 0.4rem 0.75rem 0.4rem 1.25rem; border-bottom: 1px solid rgb(255 255 255 / 0.16); font-size: 0.875rem; }
+.term pre { margin: 0; background: none; }
+.term code { overflow-wrap: normal; font-size: 0.875rem; }
+.term :focus-visible { outline-color: var(--green); outline-offset: -3px; }
+.copy-button { min-width: 5.5rem; padding: 0.3rem 0.75rem; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 6px; background: none; color: inherit; font: 500 0.8125rem/1.4 'Red Hat Text', system-ui, sans-serif; cursor: pointer; }
+.copy-button:hover { border-color: var(--green); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.install :not(pre) > code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--porcelain); box-decoration-break: clone; }
+.install .tint :not(pre) > code, .install .warning code { background: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
+.install .intro code { background: rgb(255 255 255 / 0.14); }
+.install p code { white-space: nowrap; }
