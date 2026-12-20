@@ -166,15 +166,135 @@ footer nav a:hover { text-decoration: underline; }
 .install .intro code { background: rgb(255 255 255 / 0.14); }
 .install p code { white-space: nowrap; }
 
-/* Documentation pages share the install page's navy top. */
-.docs .intro { padding-block: 2.5rem 3.5rem; }
+/* Documentation pages: the install page's navy top, a sidebar, and richer blocks. */
+.docs .intro { padding-block: 1.5rem 3.5rem; }
 .docs .intro .lead { margin-bottom: 0; }
-.docs h2 { margin-top: 2.5rem; font-size: 1.7rem; }
-.docs .column > :first-child, .docs .column > h2:first-child { margin-top: 0; }
-.doclist { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
-.doclist li { padding-top: 1rem; border-top: 3px solid var(--green); }
-.doclist h2 { margin: 0 0 0.3em; font-size: 1.4rem; }
-.doclist p { margin: 0; }
+.crumb { margin: 0 0 1rem; font-size: 0.9rem; opacity: 0.8; }
+.crumb a { text-underline-offset: 0.2em; }
+.titlerow { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1rem; }
+.titlerow h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); }
+.badge { flex: none; box-sizing: content-box; width: 2rem; height: 2rem; padding: 0.9rem; border-radius: 18px; background: var(--green); color: var(--navy); stroke-width: 1.6; }
+
+.docs section { padding-block: 3rem 5rem; }
+.doc { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+.doc.solo { grid-template-columns: minmax(0, 1fr); }
+.doc-body { max-width: 46rem; min-width: 0; }
+.doc.solo .doc-body { max-width: none; }
+
+.side { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; }
+.side h2 { margin: 0 0 0.6rem; font: 700 0.75rem var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.side ul { display: grid; gap: 0.15rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.side li { max-width: none; }
+.side a { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.6rem; border-radius: 8px; text-decoration: none; font-size: 0.95rem; }
+.side a:hover { background: var(--porcelain); }
+.side a[aria-current] { background: var(--navy); color: var(--white); font-weight: 500; }
+.side .mini { flex: none; width: 1.1rem; height: 1.1rem; }
+.toc { border-left: 2px solid var(--line); margin-left: 0.4rem !important; }
+.toc a { display: block; padding: 0.3rem 0.8rem; border-radius: 0; font-size: 0.9rem; color: var(--muted); }
+.toc a:hover { background: none; color: var(--navy); text-decoration: underline; }
+
+.docs .doc-body > h2 { margin: 3rem 0 0.8rem; font-size: 1.75rem; scroll-margin-top: 1.5rem; }
+.docs .doc-body > :first-child { margin-top: 0 !important; }
+.docs h3 { margin-top: 1.75rem; }
 .plain { padding-left: 1.4rem; }
-.plain li { margin-bottom: 0.4rem; }
-.docs .column ul:not(.doclist) li { margin-bottom: 0.4rem; }
+.plain li, .docs .doc-body ul:not([class]) li { margin-bottom: 0.45rem; }
+
+/* Numbered procedures. */
+ol.plain { counter-reset: n; padding: 0; list-style: none; }
+ol.plain > li { position: relative; margin: 0 0 0.9rem; padding: 0.15rem 0 0 2.6rem; counter-increment: n; }
+ol.plain > li::before { content: counter(n); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--green); color: var(--navy); font: 700 0.9rem var(--display); }
+
+/* Callouts. */
+.docs .warning { position: relative; padding: 1.1rem 1.4rem 1.1rem 3.6rem; }
+.docs .warning::before { content: '!'; position: absolute; left: 1.1rem; top: 1.05rem; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #d99a00; color: var(--white); font: 700 1rem var(--display); }
+
+/* The picture at the top of a section: who holds what, and how far it travels. */
+.flow { display: flex; align-items: stretch; margin: 1.75rem 0 2rem; }
+.stage { flex: 1 1 0; min-width: 0; padding: 1rem 1.1rem; border: 2px solid var(--navy); border-radius: 14px; background: var(--white); }
+.stage .tag { display: block; margin-bottom: 0.3rem; font: 500 0.72rem var(--display); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.stage h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.stage ul { margin: 0; padding: 0; list-style: none; font-size: 0.9rem; line-height: 1.45; }
+.stage li { max-width: none; margin: 0 0 0.25rem; }
+.stage.you { border-color: var(--green-dark); background: #e6f6f1; }
+.stage.srv { border-style: dashed; background: var(--porcelain); }
+.stage.out { border-color: var(--line); background: var(--white); }
+.stage.warn { border-style: dashed; border-color: #d99a00; background: #fff6dd; }
+.docs .stage :not(pre) > code { background: rgb(255 255 255 / 0.7); font-size: 0.85em; }
+.stage .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.stage .chips li { margin: 0; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--navy); color: var(--white); font: 400 0.8rem var(--mono); }
+.wire { flex: 0 0 5.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; position: relative; text-align: center; font-size: 0.72rem; line-height: 1.25; color: var(--muted); }
+.wire span { padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--navy); color: var(--white); font: 400 0.72rem var(--mono); }
+.wire::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--green-dark); z-index: 0; }
+.wire span, .wire b { position: relative; z-index: 1; background: var(--white); }
+.wire span { background: var(--navy); }
+.wire b { padding: 0 0.2rem; font-weight: 400; }
+@media (max-width: 48rem) {
+    .flow { flex-direction: column; }
+    .wire { flex-basis: 3rem; flex-direction: row; gap: 0.5rem; }
+    .wire::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px dashed var(--green-dark); }
+}
+
+/* Who the design guards against. */
+.threats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.threat { padding: 1.25rem; border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 12px; background: var(--white); }
+.threat h3 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+.threat dl { margin: 0; }
+.threat dt { margin-top: 0.75rem; font: 700 0.72rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: #9a6b00; }
+.threat dt:first-child { margin-top: 0; }
+.threat dt + dd + dt { color: var(--green-dark); }
+.threat dd { margin: 0.2rem 0 0; font-size: 0.95rem; line-height: 1.5; }
+@media (max-width: 60rem) { .threats { grid-template-columns: minmax(0, 1fr); } }
+
+/* Short, scannable points. */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.fact { padding: 1.1rem 1.25rem; border-radius: 12px; background: var(--porcelain); }
+.fact h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.fact p { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+@media (max-width: 60rem) { .facts { grid-template-columns: minmax(0, 1fr); } }
+
+.check { display: grid; gap: 0.5rem; margin: 1.25rem 0; padding: 0; list-style: none; }
+.check li { max-width: none; }
+.check label { display: flex; align-items: flex-start; gap: 0.85rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.check label:hover { border-color: var(--green-dark); }
+.check input { flex: none; width: 1.3rem; height: 1.3rem; margin: 0.1rem 0 0; accent-color: var(--green-dark); }
+.check input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+.jump { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.jump li { max-width: none; }
+.jump a { display: block; height: 100%; padding: 0.9rem 1.1rem; border-radius: 10px; background: var(--navy); color: var(--white); font-weight: 500; text-decoration: none; }
+.jump a:hover { background: var(--green-dark); }
+
+/* The index of the docs. */
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.cards li { grid-column: span 2; max-width: none; }
+.cards li:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 52rem) { .cards li, .cards li:nth-child(n+4) { grid-column: 1 / -1; } }
+.cards a { display: flex; flex-direction: column; height: 100%; padding: 1.5rem; border: 1px solid var(--line); border-radius: 14px; background: var(--white); text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
+.cards a:hover { border-color: var(--green-dark); box-shadow: 0 6px 20px rgb(0 38 62 / 0.1); }
+.cardicon { width: 1.75rem; height: 1.75rem; box-sizing: content-box; padding: 0.7rem; margin-bottom: 1rem; border-radius: 12px; background: var(--navy); color: var(--green); }
+.kicker { margin-bottom: 0.3rem; font: 500 0.72rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--green-dark); }
+.cards h2 { margin: 0 0 0.4rem; font-size: 1.35rem; }
+.cards p { margin: 0 0 1rem; color: var(--muted); }
+.cards .more { margin-top: auto; font-weight: 500; }
+.cards .more::after { content: ' \2192'; }
+
+.pn { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; }
+.pn a { display: block; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 12px; font: 700 1.1rem var(--display); text-decoration: none; }
+.pn a:hover { border-color: var(--green-dark); }
+.pn span { display: block; font: 500 0.72rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.pn .next { grid-column: 2; text-align: right; }
+.pn .next span::after { content: ' \2192'; }
+.pn .prev span::before { content: '\2190 '; }
+
+@media (max-width: 60rem) {
+    .doc { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .side { position: static; max-height: none; }
+    .side .pages { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin-bottom: 0; }
+    .side .toc, .side h2:nth-of-type(2) { display: none; }
+}
+
+/* The pointers at the end of the install page. */
+.doclist { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.doclist li { padding-top: 1rem; border-top: 3px solid var(--green); }
+.doclist h3 { margin: 0 0 0.3em; }
+.doclist p { margin: 0; }

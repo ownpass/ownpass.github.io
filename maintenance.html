@@ -32,13 +32,34 @@
 <main>
 <div class="intro">
     <div class="wrap">
-        <h1>Updates and backups</h1>
+        <p class="crumb"><a href="docs.html">Documentation</a></p>
+        <div class="titlerow"><svg class="badge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg><h1>Updates and backups</h1></div>
         <p class="lead">Two chores keep a password server healthy: staying current, and being able to start again from a copy.</p>
     </div>
 </div>
 <section>
-    <div class="wrap column">
-<h2>Update</h2>
+    <div class="wrap doc">
+<aside class="side">
+    <nav aria-label="Documentation">
+        <h2>Documentation</h2>
+        <ul class="pages">
+<li><a href="install.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Install</a></li>
+<li><a href="maintenance.html" aria-current="page"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>Updates and backups</a></li>
+<li><a href="hardening.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>Hardening the server</a></li>
+<li><a href="security.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security and threat model</a></li>
+<li><a href="administration.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></svg>Running it for others</a></li>
+        </ul>
+        <h2>On this page</h2>
+        <ul class="toc">
+<li><a href="#update">Update</a></li>
+<li><a href="#back-up">Back up</a></li>
+<li><a href="#restore">Restore</a></li>
+<li><a href="#start-over">Start over</a></li>
+        </ul>
+    </nav>
+</aside>
+        <div class="doc-body">
+<h2 id="update">Update</h2>
 <p>Back up first (see below). The database is migrated when the API starts, and migrations only go forward, so returning to an older version after an update needs that backup.</p>
 <ol class="plain">
     <li>Read the notes of the <a href="https://github.com/ownpass/ownpass/releases">new release</a>.</li>
@@ -61,12 +82,19 @@ docker compose -f docker-compose.prod.yml logs --tail 50 api</code></pre>
 
 <p>By default a release runs the images of its own version. To stay on one version on purpose, set <code>OWNPASS_SERVER_VERSION</code> and <code>OWNPASS_WEB_VERSION</code> in <code>.env</code>. Watch the repository (Watch, Custom, Releases on GitHub) to hear about new versions, including security fixes.</p>
 
-<h2>Back up</h2>
+<h2 id="back-up">Back up</h2>
 <p>Two things matter, and both must be stored away from the server:</p>
 <ul>
     <li><strong>The database.</strong> A dump of PostgreSQL. Items are encrypted in it, but it also holds e-mail addresses and everything needed to guess master passwords offline, so protect it like a secret.</li>
     <li><strong>Your <code>.env</code>.</strong> Without <code>SERVER_SECRET</code> the two-step verification of every account stops working, even with a perfect database restore.</li>
 </ul>
+<figure class="flow" role="group" aria-label="The database is dumped every night on the server, and the dumps and .env are copied to another machine.">
+    <div class="stage out"><span class="tag">Your server</span><h3>PostgreSQL</h3><ul><li>and your <code>.env</code></li></ul></div>
+    <div class="wire"><span>03:00</span><b>nightly dump</b></div>
+    <div class="stage warn"><span class="tag">Same machine</span><h3>7 daily dumps</h3><ul><li>Lost if the server is lost</li></ul></div>
+    <div class="wire"><span>copy</span><b>every night</b></div>
+    <div class="stage you"><span class="tag">Another machine</span><h3>Off-site copy</h3><ul><li>Dumps and <code>.env</code></li><li>Readable only by you</li></ul></div>
+</figure>
 <h3>Every night, on the server</h3>
 <p>The <a href="install.html">install guide</a> has a step that schedules this. It keeps one dump for each day of the week, so seven files, and a failed dump never replaces a good one. To make one by hand:</p>
 <figure class="term">
@@ -83,7 +111,7 @@ docker compose -f docker-compose.prod.yml logs --tail 50 api</code></pre>
 
 <p>Keep the copy somewhere that only you can read, or encrypt it before it leaves, for example with <code>age</code> or <code>gpg --symmetric</code>. The same goes for a cloud storage service.</p>
 
-<h2>Restore</h2>
+<h2 id="restore">Restore</h2>
 <p>This puts a dump into an empty installation. It uses the <code>.env</code> you saved, because the secrets must match:</p>
 <figure class="term">
     <figcaption>On your server</figcaption>
@@ -102,13 +130,15 @@ docker compose -f docker-compose.prod.yml up -d</code></pre>
 </ol>
 <p>Use a different host name or no public DNS for the test copy, so that it cannot mail codes to real users by accident. Better still, point <code>MAIL_DSN</code> in its <code>.env</code> at a throwaway account.</p>
 
-<h2>Start over</h2>
+<h2 id="start-over">Start over</h2>
 <p>This deletes every account and item. Only do it with a backup you have tested:</p>
 <figure class="term">
     <figcaption>On your server</figcaption>
     <pre tabindex="0"><code>docker compose -f docker-compose.prod.yml --profile https down -v</code></pre>
 </figure>
 
+<nav class="pn" aria-label="Next and previous page"><a class="prev" href="install.html"><span>Previous</span>Install</a><a class="next" href="hardening.html"><span>Next</span>Hardening the server</a></nav>
+        </div>
     </div>
 </section>
 </main>

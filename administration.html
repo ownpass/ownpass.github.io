@@ -32,40 +32,69 @@
 <main>
 <div class="intro">
     <div class="wrap">
-        <h1>Running it for others</h1>
+        <p class="crumb"><a href="docs.html">Documentation</a></p>
+        <div class="titlerow"><svg class="badge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></svg><h1>Running it for others</h1></div>
         <p class="lead">Once other people use your server, you are the administrator of their trust. These are the situations that come up.</p>
     </div>
 </div>
 <section>
-    <div class="wrap column">
-<h2>Adding people</h2>
+    <div class="wrap doc">
+<aside class="side">
+    <nav aria-label="Documentation">
+        <h2>Documentation</h2>
+        <ul class="pages">
+<li><a href="install.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Install</a></li>
+<li><a href="maintenance.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>Updates and backups</a></li>
+<li><a href="hardening.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>Hardening the server</a></li>
+<li><a href="security.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security and threat model</a></li>
+<li><a href="administration.html" aria-current="page"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></svg>Running it for others</a></li>
+        </ul>
+        <h2>On this page</h2>
+        <ul class="toc">
+<li><a href="#adding-people">Adding people</a></li>
+<li><a href="#when-someone-leaves">When someone leaves</a></li>
+<li><a href="#someone-forgot-their-master-password">Someone forgot their master password</a></li>
+<li><a href="#someone-lost-a-phone-or-laptop">Someone lost a phone or laptop</a></li>
+<li><a href="#something-looks-wrong">Something looks wrong</a></li>
+<li><a href="#if-your-server-was-hacked">If your server was hacked</a></li>
+        </ul>
+    </nav>
+</aside>
+        <div class="doc-body">
+<ul class="jump">
+    <li><a href="#someone-forgot-their-master-password">Forgot a master password</a></li>
+    <li><a href="#someone-lost-a-phone-or-laptop">Lost a phone or laptop</a></li>
+    <li><a href="#when-someone-leaves">Someone leaves</a></li>
+    <li><a href="#if-your-server-was-hacked">The server was hacked</a></li>
+</ul>
+<h2 id="adding-people">Adding people</h2>
 <ul>
     <li>The first account to register becomes the administrator. Everybody after that needs an invitation.</li>
     <li>Invite people from the web app (Accounts, then Invite someone). They get a link by mail, set their own master password and write down their own recovery key.</li>
     <li>Keep more than one administrator, so one lost account does not lock you out of the controls. The last active administrator cannot be removed.</li>
 </ul>
 
-<h2>When someone leaves</h2>
+<h2 id="when-someone-leaves">When someone leaves</h2>
 <p>Deactivate the account in the web app. That ends its sessions at once and blocks new logins. The items stay encrypted and unreadable to you. Anything this person shared with others stays shared until they or you remove it, so ask the others to check their shared items. Remember that a person who leaves may still hold copies of what they have seen.</p>
 
-<h2>Someone forgot their master password</h2>
+<h2 id="someone-forgot-their-master-password">Someone forgot their master password</h2>
 <p>They use their recovery key on the login screen. It sets a new password without needing the old one, and nothing is lost. <strong>You cannot reset it for them.</strong> That is how the encryption works, and nobody can change it, including you.</p>
 <p>If they have lost both the password and the recovery key, their vault cannot be opened. An account cannot be reset or invited again under the same e-mail address, so ask the administrator of your server (you) to decide what to do: the old account stays deactivated and the person registers with another address.</p>
 
-<h2>Someone lost a phone or laptop</h2>
+<h2 id="someone-lost-a-phone-or-laptop">Someone lost a phone or laptop</h2>
 <ol class="plain">
     <li>Ask them to log in from another device and use Devices to forget the lost one.</li>
     <li>Ask them to change their master password. That ends all other sessions.</li>
     <li>If the device was unlocked or unprotected, they should also change the passwords of the most important accounts that were stored on it.</li>
 </ol>
 
-<h2>Something looks wrong</h2>
+<h2 id="something-looks-wrong">Something looks wrong</h2>
 <ul>
     <li><strong>A mailed code nobody asked for.</strong> Somebody who knows the master password is trying a new device. Change the master password, then check the list of devices.</li>
     <li><strong>An app is not trusted any more.</strong> An administrator can block an app under Applications in the web app. It is logged out everywhere and cannot log in.</li>
 </ul>
 
-<h2>If your server was hacked</h2>
+<h2 id="if-your-server-was-hacked">If your server was hacked</h2>
 <p>Assume the attacker saw everything the server sees: names and e-mail addresses, the sharing graph, devices, and the login key of everybody who logged in meanwhile. They did not see anybody's items or master password.</p>
 <ol class="plain">
     <li><strong>Take it offline.</strong> Stop the containers, and keep the disk for investigation if you can. Change the SSH keys and any passwords used on the machine.</li>
@@ -76,6 +105,8 @@
     <li><strong>Find the cause</strong> before going back online, and read the <a href="hardening.html">hardening checklist</a> again.</li>
 </ol>
 <p>If you found a weakness in OwnPass itself, please <a href="https://github.com/ownpass/.github/security/advisories/new">report it privately</a>.</p>
+<nav class="pn" aria-label="Next and previous page"><a class="prev" href="security.html"><span>Previous</span>Security and threat model</a><span></span></nav>
+        </div>
     </div>
 </section>
 </main>

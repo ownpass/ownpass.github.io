@@ -32,53 +32,78 @@
 <main>
 <div class="intro">
     <div class="wrap">
-        <h1>Security and threat model</h1>
+        <p class="crumb"><a href="docs.html">Documentation</a></p>
+        <div class="titlerow"><svg class="badge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h1>Security and threat model</h1></div>
         <p class="lead">A password manager asks for a lot of trust. This page says what that trust rests on, who the design guards against, and where it stops.</p>
     </div>
 </div>
 <section>
-    <div class="wrap column">
-<h2>The idea in one paragraph</h2>
+    <div class="wrap doc">
+<aside class="side">
+    <nav aria-label="Documentation">
+        <h2>Documentation</h2>
+        <ul class="pages">
+<li><a href="install.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Install</a></li>
+<li><a href="maintenance.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>Updates and backups</a></li>
+<li><a href="hardening.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>Hardening the server</a></li>
+<li><a href="security.html" aria-current="page"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security and threat model</a></li>
+<li><a href="administration.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></svg>Running it for others</a></li>
+        </ul>
+        <h2>On this page</h2>
+        <ul class="toc">
+<li><a href="#the-idea-in-one-paragraph">The idea in one paragraph</a></li>
+<li><a href="#who-the-design-guards-against">Who the design guards against</a></li>
+<li><a href="#what-you-must-do-yourself">What you must do yourself</a></li>
+<li><a href="#what-ownpass-cannot-protect-you-from">What OwnPass cannot protect you from</a></li>
+<li><a href="#how-logging-in-is-protected">How logging in is protected</a></li>
+<li><a href="#more">More</a></li>
+        </ul>
+    </nav>
+</aside>
+        <div class="doc-body">
+<h2 id="the-idea-in-one-paragraph">The idea in one paragraph</h2>
 <p>Everything is encrypted on your device before it is sent. Your master password is turned into keys with Argon2id, and your items are encrypted with AES-256-GCM, including their names, websites and types. The server stores ciphertext and a login key from which it cannot decrypt anything. So the server is useful to attackers mainly for what it controls, not for what it holds.</p>
+<figure class="flow" role="group" aria-label="Your device holds the keys and the readable items. Only encrypted data crosses to the server.">
+    <div class="stage you"><span class="tag">Your device</span><h3>Readable here</h3><ul><li>Your master password</li><li>The keys made from it</li><li>Your items, in the clear</li></ul></div>
+    <div class="wire"><span>HTTPS</span><b>encrypted items only</b></div>
+    <div class="stage srv"><span class="tag">Your server</span><h3>Scrambled here</h3><ul><li>Encrypted items and keys</li><li>A hash of the login key</li><li>Names, e-mail addresses, devices</li></ul></div>
+</figure>
 
-<h2>Who the design guards against</h2>
-<div class="table">
-<table>
-    <tr><th scope="col">If this happens</th><th scope="col">What the attacker gets</th><th scope="col">What protects you</th></tr>
-    <tr><td><strong>Your database or a backup is stolen</strong></td><td>Encrypted items, e-mail addresses and names, who shares with whom, devices and IP addresses. Not your items, and no working login. They can guess master passwords offline.</td><td>Argon2id on your device and again on the server. A long master password. Treat the dump like a secret.</td></tr>
-    <tr><td><strong>Someone breaks into the server for a while</strong></td><td>Everything above, plus the login key of every user who logs in during that time, which lets them act as that user on the server. They can delete records, hide changes or serve older versions. They still cannot read items.</td><td>Device approval and two-step verification still apply. Devices that synced before notice rollbacks. See hardening, and the recovery steps for a hacked server.</td></tr>
-    <tr><td><strong>The server administrator turns bad</strong></td><td>The same as a break-in. An administrator can also invite or block accounts.</td><td>Run the server yourself, or trust the person who does. Shared items only reach people you share with, if you check their key.</td></tr>
-    <tr><td><strong>Someone listens on the network</strong></td><td>Encrypted traffic only.</td><td>HTTPS, and the apps refuse a certificate that is not valid.</td></tr>
-    <tr><td><strong>Someone guesses passwords online</strong></td><td>Nothing, in practice.</td><td>Limits per address and per account, a code mailed to approve each new device, and optional two-step verification.</td></tr>
-    <tr><td><strong>A phone or laptop is stolen</strong></td><td>A locked vault, which is encrypted and needs your password.</td><td>Auto-lock (by default 15 minutes without activity in the web app and extension, one minute in the background on Android) and a screen lock on the device. Forget the device in your account afterwards.</td></tr>
-    <tr><td><strong>You are tricked on a look-alike page</strong></td><td>Whatever you type there.</td><td>The apps only talk to the server address you entered. Check the address bar before typing a master password.</td></tr>
-</table>
+<h2 id="who-the-design-guards-against">Who the design guards against</h2>
+<div class="threats">
+<article class="threat"><h3>Your database or a backup is stolen</h3><dl><dt>What the attacker gets</dt><dd>Encrypted items, e-mail addresses and names, who shares with whom, devices and IP addresses. Not your items, and no working login. They can guess master passwords offline.</dd><dt>What protects you</dt><dd>Argon2id on your device and again on the server. A long master password. Treat the dump like a secret.</dd></dl></article>
+<article class="threat"><h3>Someone breaks into the server for a while</h3><dl><dt>What the attacker gets</dt><dd>Everything above, plus the login key of every user who logs in during that time, which lets them act as that user on the server. They can delete records, hide changes or serve older versions. They still cannot read items.</dd><dt>What protects you</dt><dd>Device approval and two-step verification still apply. Devices that synced before notice rollbacks. See hardening, and the recovery steps for a hacked server.</dd></dl></article>
+<article class="threat"><h3>The server administrator turns bad</h3><dl><dt>What the attacker gets</dt><dd>The same as a break-in. An administrator can also invite or block accounts.</dd><dt>What protects you</dt><dd>Run the server yourself, or trust the person who does. Shared items only reach people you share with, if you check their key.</dd></dl></article>
+<article class="threat"><h3>Someone listens on the network</h3><dl><dt>What the attacker gets</dt><dd>Encrypted traffic only.</dd><dt>What protects you</dt><dd>HTTPS, and the apps refuse a certificate that is not valid.</dd></dl></article>
+<article class="threat"><h3>Someone guesses passwords online</h3><dl><dt>What the attacker gets</dt><dd>Nothing, in practice.</dd><dt>What protects you</dt><dd>Limits per address and per account, a code mailed to approve each new device, and optional two-step verification.</dd></dl></article>
+<article class="threat"><h3>A phone or laptop is stolen</h3><dl><dt>What the attacker gets</dt><dd>A locked vault, which is encrypted and needs your password.</dd><dt>What protects you</dt><dd>Auto-lock (by default 15 minutes without activity in the web app and extension, one minute in the background on Android) and a screen lock on the device. Forget the device in your account afterwards.</dd></dl></article>
+<article class="threat"><h3>You are tricked on a look-alike page</h3><dl><dt>What the attacker gets</dt><dd>Whatever you type there.</dd><dt>What protects you</dt><dd>The apps only talk to the server address you entered. Check the address bar before typing a master password.</dd></dl></article>
 </div>
 
-<h2>What you must do yourself</h2>
+<h2 id="what-you-must-do-yourself">What you must do yourself</h2>
 <p>Encryption cannot do these for you:</p>
-<ul>
-    <li><strong>Choose a long master password.</strong> A passphrase of four or five random words beats a short complicated one. The web app can make one for you. Use it nowhere else.</li>
-    <li><strong>Store the recovery key offline.</strong> Print it or write it down and put it somewhere safe. It is shown once. Without the master password and the recovery key, nobody can open your vault, and an administrator cannot reset it. That is on purpose.</li>
-    <li><strong>Turn on two-step verification</strong> in your profile, and keep the backup codes apart from your phone.</li>
-    <li><strong>Prefer the apps over the web app.</strong> See below.</li>
-    <li><strong>Keep your devices clean and updated.</strong> Software that can read your screen or keyboard, or a browser page that has been tampered with, sees what you see after you unlock.</li>
-    <li><strong>Protect your mailbox.</strong> It receives the codes that approve new devices.</li>
-</ul>
+<div class="facts">
+    <div class="fact"><h3>Choose a long master password</h3><p>A passphrase of four or five random words beats a short complicated one. The web app can make one for you. Use it nowhere else.</p></div>
+    <div class="fact"><h3>Store the recovery key offline</h3><p>Print it or write it down and put it somewhere safe. It is shown once. Without the master password and the recovery key, nobody can open your vault, and an administrator cannot reset it. That is on purpose.</p></div>
+    <div class="fact"><h3>Turn on two-step verification</h3><p>in your profile, and keep the backup codes apart from your phone.</p></div>
+    <div class="fact"><h3>Prefer the apps over the web app</h3><p>See below.</p></div>
+    <div class="fact"><h3>Keep your devices clean and updated</h3><p>Software that can read your screen or keyboard, or a browser page that has been tampered with, sees what you see after you unlock.</p></div>
+    <div class="fact"><h3>Protect your mailbox</h3><p>It receives the codes that approve new devices.</p></div>
+</div>
 
-<h2>What OwnPass cannot protect you from</h2>
+<h2 id="what-ownpass-cannot-protect-you-from">What OwnPass cannot protect you from</h2>
 <p>Better to know these now than to learn them later.</p>
-<ul>
-    <li><strong>The web app is served by your server.</strong> Whoever controls the server can change that app and capture what you type. The phone apps and browser extensions do not load their code from your server, so use them for daily work, and keep the web app for administration and for places where you cannot install anything.</li>
-    <li><strong>A compromised device.</strong> Malware on the device where you unlock your vault sees the vault. Auto-lock narrows the window. It does not close it.</li>
-    <li><strong>A server that lies from the very first day.</strong> Records can be rolled back or hidden. A device that has synced before warns you when that happens, but a new device cannot know what it never saw.</li>
-    <li><strong>The login key can be replayed by a live malicious server.</strong> A newer login method that avoids this (OPAQUE) is planned, but is not there yet.</li>
-    <li><strong>Sharing relies on first use.</strong> When you first share with someone, you trust the key the server shows you. Compare the fingerprint with the other person if it matters.</li>
-    <li><strong>What the server can see.</strong> Names and e-mail addresses, how many items and when they change, who shares with whom, and device addresses.</li>
-    <li><strong>Young software.</strong> The cryptography specification is still a draft. Update often, and read the release notes.</li>
-</ul>
+<div class="facts">
+    <div class="fact"><h3>The web app is served by your server</h3><p>Whoever controls the server can change that app and capture what you type. The phone apps and browser extensions do not load their code from your server, so use them for daily work, and keep the web app for administration and for places where you cannot install anything.</p></div>
+    <div class="fact"><h3>A compromised device</h3><p>Malware on the device where you unlock your vault sees the vault. Auto-lock narrows the window. It does not close it.</p></div>
+    <div class="fact"><h3>A server that lies from the very first day</h3><p>Records can be rolled back or hidden. A device that has synced before warns you when that happens, but a new device cannot know what it never saw.</p></div>
+    <div class="fact"><h3>The login key can be replayed by a live malicious server</h3><p>A newer login method that avoids this (OPAQUE) is planned, but is not there yet.</p></div>
+    <div class="fact"><h3>Sharing relies on first use</h3><p>When you first share with someone, you trust the key the server shows you. Compare the fingerprint with the other person if it matters.</p></div>
+    <div class="fact"><h3>What the server can see</h3><p>Names and e-mail addresses, how many items and when they change, who shares with whom, and device addresses.</p></div>
+    <div class="fact"><h3>Young software</h3><p>The cryptography specification is still a draft. Update often, and read the release notes.</p></div>
+</div>
 
-<h2>How logging in is protected</h2>
+<h2 id="how-logging-in-is-protected">How logging in is protected</h2>
 <ul>
     <li>A new device must be approved with a code mailed to the account. The code has a few attempts and then stops working.</li>
     <li>Sessions are short. An access token lasts 15 minutes, a refresh token 30 days and is replaced every time it is used, so a stolen copy that is used twice gives itself away. Changing your password ends your other sessions.</li>
@@ -98,12 +123,14 @@
 </div>
 <p>Someone who knows an e-mail address can use up its login attempts and lock that person out for the rest of the window. That is the price of limiting guessing. It passes by itself.</p>
 
-<h2>More</h2>
+<h2 id="more">More</h2>
 <ul>
     <li>The full design, including every key and format, is in the cryptography specification (<code>crypto-spec.md</code> in the <code>ownpass/docs</code> repository).</li>
     <li>Found a weakness? Report it privately through <a href="https://github.com/ownpass/.github/security/advisories/new">GitHub security advisories</a>, not in a public issue.</li>
     <li>Next: <a href="hardening.html">harden your server</a>.</li>
 </ul>
+<nav class="pn" aria-label="Next and previous page"><a class="prev" href="hardening.html"><span>Previous</span>Hardening the server</a><a class="next" href="administration.html"><span>Next</span>Running it for others</a></nav>
+        </div>
     </div>
 </section>
 </main>
