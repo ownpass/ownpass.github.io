@@ -59,6 +59,14 @@
     </nav>
 </aside>
         <div class="doc-body">
+<p><strong>Which database does your server use?</strong> The backup and restore commands below follow your choice.</p>
+<fieldset class="choice" hidden>
+    <legend class="visually-hidden">Database</legend>
+    <label><input type="radio" name="db" value="sqlite" checked><img src="assets/img/platform-sqlite.svg" width="40" height="40" alt=""><strong>SQLite</strong><span>The default: a single file.</span></label>
+    <label><input type="radio" name="db" value="postgres"><img src="assets/img/platform-postgresql.svg" width="40" height="40" alt=""><strong>PostgreSQL</strong><span>A separate database container.</span></label>
+    <label><input type="radio" name="db" value="mysql"><img src="assets/img/platform-mysql.svg" width="40" height="40" alt=""><strong>MySQL</strong><span>A separate database container.</span></label>
+</fieldset>
+
 <h2 id="update">Update</h2>
 <p>Back up first (see below). The database is migrated when the API starts, and migrations only go forward, so returning to an older version after an update needs that backup.</p>
 <ol class="plain">
@@ -96,16 +104,17 @@ docker compose logs --tail 50 api</code></pre>
     <div class="stage you"><span class="tag">Another machine</span><h3>Off-site copy</h3><ul><li>Copies and <code>.env</code></li><li>Readable only by you</li></ul></div>
 </figure>
 <h3>Every night, on the server</h3>
-<p>The <a href="install.html">install guide</a> has a step that schedules this. It keeps one copy for each day of the week, so seven files, and a failed copy never replaces a good one. To make one by hand, use the command for your database. SQLite needs a consistent copy, so use <code>bin/backup</code> and not a plain file copy:</p>
-<figure class="term">
+<p>The <a href="install.html">install guide</a> has a step that schedules this. It keeps one copy for each day of the week, so seven files, and a failed copy never replaces a good one. To make one by hand, use the command for your database.</p>
+<p data-db="sqlite">SQLite needs a consistent copy, so use <code>bin/backup</code> and not a plain file copy:</p>
+<figure class="term" data-db="sqlite">
     <figcaption>On your server, SQLite</figcaption>
     <pre tabindex="0"><code>docker compose exec -T -u www-data api php bin/backup &gt; ownpass-$(date +%F).sqlite</code></pre>
 </figure>
-<figure class="term">
+<figure class="term" data-db="postgres">
     <figcaption>On your server, PostgreSQL</figcaption>
     <pre tabindex="0"><code>docker compose exec -T db pg_dump -U ownpass -Fc ownpass &gt; ownpass-$(date +%F).dump</code></pre>
 </figure>
-<figure class="term">
+<figure class="term" data-db="mysql">
     <figcaption>On your server, MySQL</figcaption>
     <pre tabindex="0"><code>docker compose exec -T db sh -c 'MYSQL_PWD=$MYSQL_PASSWORD mysqldump -u ownpass --single-transaction --no-tablespaces ownpass' &gt; ownpass-$(date +%F).sql</code></pre>
 </figure>
@@ -120,21 +129,22 @@ docker compose logs --tail 50 api</code></pre>
 <p>Keep the copy somewhere that only you can read, or encrypt it before it leaves, for example with <code>age</code> or <code>gpg --symmetric</code>. The same goes for a cloud storage service.</p>
 
 <h2 id="restore">Restore</h2>
-<p>This puts a backup into an empty installation. It uses the <code>.env</code> you saved, because the secrets must match. Use the commands for your database. The restore of SQLite also removes the old journal files, so a stale one cannot be replayed over your copy.</p>
-<figure class="term">
+<p>This puts a backup into an empty installation. It uses the <code>.env</code> you saved, because the secrets must match. Use the commands for your database.</p>
+<p data-db="sqlite">The restore of SQLite also removes the old journal files, so a stale one cannot be replayed over your copy.</p>
+<figure class="term" data-db="sqlite">
     <figcaption>On your server, SQLite (<code>ownpass.sqlite</code> is the copy)</figcaption>
     <pre tabindex="0"><code>docker compose create api
 docker compose stop api purge
 docker compose run --rm --no-deps -T -u www-data api sh -c 'rm -f /data/ownpass.sqlite-wal /data/ownpass.sqlite-shm &amp;&amp; cat &gt; /data/ownpass.sqlite' &lt; ownpass.sqlite
 docker compose up -d</code></pre>
 </figure>
-<figure class="term">
+<figure class="term" data-db="postgres">
     <figcaption>On your server, PostgreSQL</figcaption>
     <pre tabindex="0"><code>docker compose up -d db
 docker compose exec -T db pg_restore -U ownpass -d ownpass --clean --if-exists &lt; ownpass.dump
 docker compose up -d</code></pre>
 </figure>
-<figure class="term">
+<figure class="term" data-db="mysql">
     <figcaption>On your server, MySQL</figcaption>
     <pre tabindex="0"><code>docker compose up -d db
 docker compose exec -T db sh -c 'MYSQL_PWD=$MYSQL_PASSWORD mysql -u ownpass ownpass' &lt; ownpass.sql
