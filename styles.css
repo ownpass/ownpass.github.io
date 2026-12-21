@@ -166,6 +166,17 @@ footer nav a:hover { text-decoration: underline; }
 .install .intro code { background: rgb(255 255 255 / 0.14); }
 .install p code { white-space: nowrap; }
 
+.choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 0 0 1.5rem; padding: 0; border: 0; }
+.choice[hidden] { display: none; }
+.choice label { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.25rem 1rem; padding: 1.25rem; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; }
+.choice label:hover { border-color: var(--muted); }
+.choice label:has(input:checked) { border-color: var(--green-dark); background: #eefaf6; }
+.choice label:has(input:focus-visible) { outline: 3px solid var(--navy); outline-offset: 3px; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice img { grid-row: span 2; }
+.choice span { grid-column: 2; font-size: 0.9375rem; color: var(--muted); }
+[data-db][hidden] { display: none; }
+
 /* Documentation pages: the install page's navy top, a sidebar, and richer blocks. */
 .docs .intro { padding-block: 1.5rem 3.5rem; }
 .docs .intro .lead { margin-bottom: 0; }

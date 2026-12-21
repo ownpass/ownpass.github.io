@@ -27,3 +27,20 @@ for (const block of document.querySelectorAll('.term')) {
     });
     block.querySelector('figcaption').append(button);
 }
+
+// The database choice: shows only the commands for the chosen database. Without JavaScript the choice stays
+// hidden and the commands of all three databases are shown, each labelled.
+const choice = document.querySelector('.choice');
+
+if (choice) {
+    const show = () => {
+        const selected = choice.querySelector('input:checked').value;
+        for (const element of document.querySelectorAll('[data-db]')) {
+            element.hidden = !element.dataset.db.split(' ').includes(selected);
+        }
+    };
+
+    choice.hidden = false;
+    choice.addEventListener('change', show);
+    show();
+}
