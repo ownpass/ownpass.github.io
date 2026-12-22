@@ -14,10 +14,10 @@
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="install docs">
 <header>
     <div class="wrap">
-        <a href="./"><img src="assets/img/horizontal-colour.svg" alt="OwnPass home"></a>
+        <a href="./"><img src="assets/img/horizontal-reversed.svg" alt="OwnPass home"></a>
         <nav aria-label="Main">
             <a href="./#features">Features</a>
             <a href="./#security">Security</a>
@@ -29,26 +29,63 @@
     </div>
 </header>
 <main>
+<div class="intro">
+    <div class="wrap">
+        <div class="titlerow"><svg class="badge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><h1>Frequently asked questions</h1></div>
+        <p class="lead">Short answers to the things people run into. Open a question to read the answer.</p>
+    </div>
+</div>
 <section>
-    <div class="wrap guide">
-        <h1>Frequently asked questions</h1>
-
+    <div class="wrap faq">
         <h2>Autofill on Android</h2>
 
-        <h3>Why does my browser not suggest OwnPass?</h3>
-        <p>Chrome, Vivaldi and other browsers built on Chromium fill in passwords themselves until you tell them not to, even when OwnPass is the autofill service of your phone. In the settings of the browser, look for the autofill settings and choose <strong>Autofill using another service</strong>. Then close the browser completely, open it again and tap the login field.</p>
+        <details>
+            <summary>Why does my browser not suggest OwnPass?</summary>
+            <div class="answer">
+                <p>Chrome, Vivaldi and other browsers built on Chromium fill in passwords themselves until you tell them not to, even when OwnPass is the autofill service of your phone.</p>
+                <ol class="plain">
+                    <li>In the settings of the browser, look for the autofill settings.</li>
+                    <li>Choose <strong>Autofill using another service</strong>.</li>
+                    <li>Close the browser completely and open it again.</li>
+                    <li>Tap the login field.</li>
+                </ol>
+            </div>
+        </details>
 
-        <h3>Why is there no suggestion in any app?</h3>
-        <p>OwnPass has to be the autofill service of your phone, and Android allows only one. In OwnPass, open <strong>Settings</strong> and look at <strong>Autofill service</strong>. If it says Off, tap it and choose OwnPass.</p>
+        <details>
+            <summary>Why is there no suggestion in any app?</summary>
+            <div class="answer">
+                <p>OwnPass has to be the autofill service of your phone, and Android allows only one.</p>
+                <ol class="plain">
+                    <li>In OwnPass, open <strong>Settings</strong>.</li>
+                    <li>Look at <strong>Autofill service</strong>.</li>
+                    <li>If it says Off, tap it and choose OwnPass.</li>
+                </ol>
+            </div>
+        </details>
 
-        <h3>The suggestion appears, but my login is not listed. Why?</h3>
-        <p>The website has to match exactly: the same scheme, host and port. A login saved for <code>example.com</code> is not offered on <code>example.nl</code>, even if one address leads to the other. Search for the login instead. OwnPass asks before it fills it in, and can remember the website on the item.</p>
+        <details>
+            <summary>The suggestion appears, but my login is not listed. Why?</summary>
+            <div class="answer">
+                <p>The website has to match exactly: the same scheme, host and port. A login saved for <code>example.com</code> is not offered on <code>example.nl</code>, even if one address leads to the other.</p>
+                <p>Search for the login instead. OwnPass asks before it fills it in, and can remember the website on the item.</p>
+            </div>
+        </details>
 
-        <h3>Why do I have to enter my master password again?</h3>
-        <p>Unlocking with your fingerprint or face works while the app is only locked. After Android has closed the app, you log in with your master password again.</p>
+        <details>
+            <summary>Why do I have to enter my master password again?</summary>
+            <div class="answer">
+                <p>Unlocking with your fingerprint or face works while the app is only locked. After Android has closed the app, you log in with your master password again.</p>
+            </div>
+        </details>
 
-        <h2>Something else</h2>
-        <p>Ask in the <a href="https://github.com/ownpass/ownpass.github.io/issues">issue tracker of this website</a>. Issues are public, so leave out personal details and passwords.</p>
+        <div class="ask">
+            <div>
+                <h2>Is your question not here?</h2>
+                <p>Ask in the issue tracker of this website. Issues are public, so leave out personal details and passwords.</p>
+            </div>
+            <a class="button primary" href="https://github.com/ownpass/ownpass.github.io/issues">Ask a question</a>
+        </div>
     </div>
 </section>
 </main>

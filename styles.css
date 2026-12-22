@@ -309,3 +309,20 @@ ol.plain > li::before { content: counter(n); position: absolute; left: 0; top: 0
 .doclist li { padding-top: 1rem; border-top: 3px solid var(--green); }
 .doclist h3 { margin: 0 0 0.3em; }
 .doclist p { margin: 0; }
+
+/* Frequently asked questions: one collapsible card per question. */
+.faq { max-width: 50rem; }
+.faq > h2 { font-size: 1.75rem; }
+.faq details { margin-bottom: 0.75rem; border: 1px solid var(--line); border-radius: 12px; }
+.faq details[open] { border-color: var(--green-dark); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; border-radius: 12px; font: 700 1.15rem/1.35 var(--display); list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { background: var(--porcelain); }
+.faq summary::after { content: ''; flex: none; width: 0.55rem; height: 0.55rem; margin-right: 0.25rem; border: solid var(--green-dark); border-width: 0 2px 2px 0; rotate: 45deg; }
+.faq details[open] > summary::after { rotate: 225deg; }
+.faq .answer { padding: 0.25rem 1.25rem 1.25rem; }
+.faq .answer > :last-child { margin-bottom: 0; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin-top: 3rem; padding: 1.75rem; background: var(--porcelain); border-radius: 14px; }
+.ask > div { flex: 1 1 18rem; }
+.ask h2 { margin: 0 0 0.3em; font-size: 1.35rem; }
+.ask p { margin: 0; }
