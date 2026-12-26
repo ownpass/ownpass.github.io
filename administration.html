@@ -53,6 +53,7 @@
         <ul class="toc">
 <li><a href="#adding-people">Adding people</a></li>
 <li><a href="#when-someone-leaves">When someone leaves</a></li>
+<li><a href="#when-someone-dies-or-cannot-act">When someone dies or cannot act</a></li>
 <li><a href="#someone-forgot-their-master-password">Someone forgot their master password</a></li>
 <li><a href="#someone-lost-a-phone-or-laptop">Someone lost a phone or laptop</a></li>
 <li><a href="#something-looks-wrong">Something looks wrong</a></li>
@@ -76,6 +77,10 @@
 
 <h2 id="when-someone-leaves">When someone leaves</h2>
 <p>Deactivate the account in the web app. That ends its sessions at once and blocks new logins. The items stay encrypted and unreadable to you. Anything this person shared with others stays shared until they or you remove it, so ask the others to check their shared items. Remember that a person who leaves may still hold copies of what they have seen.</p>
+
+<h2 id="when-someone-dies-or-cannot-act">When someone dies or cannot act</h2>
+<p>People can name trusted contacts in the web app (Emergency access). A contact asks for access, the owner is mailed, and after the waiting period the contact can read what the owner owns. It only works if it was set up beforehand. Deactivating the account does not remove the contacts, so they can still ask.</p>
+<p>Run the hourly <code>purge</code> job of the compose files, since it sends the reminders. To turn emergency access off for everybody, set <code>EMERGENCY_ACCESS=off</code> in <code>.env</code>. Website icons are turned off with <code>ICONS=off</code>.</p>
 
 <h2 id="someone-forgot-their-master-password">Someone forgot their master password</h2>
 <p>They use their recovery key on the login screen. It sets a new password without needing the old one, and nothing is lost. <strong>You cannot reset it for them.</strong> That is how the encryption works, and nobody can change it, including you.</p>

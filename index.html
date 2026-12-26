@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
     <title>OwnPass: your passwords, on your own server</title>
-    <meta name="description" content="A password manager that you run on your own server, with apps for the web, Android, iOS, Chrome and Firefox.">
+    <meta name="description" content="A password manager that you run on your own server, with apps for the web, Android, iOS, Chrome, Firefox and Edge, GNOME and the command line.">
     <meta property="og:title" content="OwnPass: your passwords, on your own server">
-    <meta property="og:description" content="A password manager that you run on your own server, with apps for the web, Android, iOS, Chrome and Firefox.">
+    <meta property="og:description" content="A password manager that you run on your own server, with apps for the web, Android, iOS, Chrome, Firefox and Edge, GNOME and the command line.">
     <meta property="og:image" content="https://ownpass.github.io/assets/img/og-image.png">
     <link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
+    <script src="install.js" defer></script>
 </head>
 <body class="home">
 <header>
@@ -47,16 +48,23 @@
 <section id="features">
     <div class="wrap">
         <h2>Everything you need to remember, in one vault</h2>
-        <p>Use it in the web app, on your Android phone or iPhone, and in Chrome or Firefox. They all open the same vault on your server.</p>
+        <p>Use it in the web app, on your Android phone or iPhone, in Chrome, Firefox or Edge, on your GNOME desktop and in a terminal. They all open the same vault on your server.</p>
         <div class="features">
-            <div><h3>More than logins</h3><p>Keep bank accounts, payment cards, identity documents, secure notes, recovery codes and more. Make your own item types for everything else.</p></div>
+            <div><h3>More than logins</h3><p>Keep bank accounts, payment cards, identity documents, secure notes, SSH keys, recovery codes and more. Make your own item types for everything else.</p></div>
             <div><h3>One-time codes</h3><p>Store the setup key of a two-step login and OwnPass shows the current code next to the password.</p></div>
             <div><h3>Share with people you trust</h3><p>Share one item with another account on your server, to view or to edit. Compare key fingerprints to be sure who receives it.</p></div>
+            <div><h3>Sharing groups</h3><p>Make a group, such as your family, and every item you put in it is shared with all its members. You set who may view and who may edit. Groups are managed in the web app.</p></div>
+            <div><h3>Emergency access</h3><p>Name up to five trusted contacts who can read your passwords if something happens to you. They ask first, you get an e-mail, and you have the waiting period you chose to refuse.</p></div>
             <div><h3>Loyalty cards</h3><p>Save the card number and show its barcode on your phone at the till.</p></div>
-            <div><h3>Fill logins in your browser</h3><p>The Chrome and Firefox extensions fill the username and password when you ask them to. They never submit a form for you.</p></div>
+            <div><h3>Fill logins in your browser</h3><p>The Chrome, Firefox and Edge extensions fill the username and password when you ask them to, and offer to save new logins. They never submit a form for you.</p></div>
             <div><h3>Fill and unlock on your phone</h3><p>On Android and iOS, use autofill in your apps and browser, and open your vault with your fingerprint or face.</p></div>
-            <div><h3>Find things by typing</h3><p>Press Ctrl K to find an item, copy from it or add a new one without leaving the keyboard.</p></div>
+            <div><h3>Find things by typing</h3><p>In the web app, press Ctrl K to find an item, copy from it or add a new one without leaving the keyboard.</p></div>
             <div><h3>For a family or a team</h3><p>Invite people by e-mail. Each person has a private vault, and each new device needs a code.</p></div>
+            <div><h3>Guarded logins</h3><p>Turn on two-step verification, see which devices use your account, and keep a recovery key for when you forget your master password.</p></div>
+            <div><h3>Bring your passwords, or take them</h3><p>Import from LastPass, Proton Pass or another OwnPass in the web app or the terminal. Export your vault to a file at any time.</p></div>
+            <div><h3>Terminal and desktop</h3><p>The command line client copies passwords and fills scripts. The GNOME extension searches your vault from the top bar.</p></div>
+            <div><h3>SSH keys</h3><p>Make or import SSH keys in the command line client, and load them into your ssh-agent for as long as you need them.</p></div>
+            <div><h3>Website icons</h3><p>Logins show the icon of their website. Your own server fetches it, without a third party, and can turn this off.</p></div>
         </div>
     </div>
 </section>
@@ -127,7 +135,61 @@
                 <p>Firefox on your computer</p>
                 <a class="button" href="https://addons.mozilla.org/firefox/addon/ownpass/">Add to Firefox</a>
             </li>
+            <li>
+                <img src="assets/img/platform-edge.svg" width="40" height="40" alt="">
+                <h3>Edge</h3>
+                <p>Microsoft Edge on your computer</p>
+                <a class="button" href="#install-edge">Install steps</a>
+            </li>
+            <li>
+                <img src="assets/img/platform-gnome.svg" width="40" height="40" alt="">
+                <h3>GNOME</h3>
+                <p>GNOME Shell 45 to 51</p>
+                <a class="button" href="#install-gnome">Install steps</a>
+            </li>
+            <li>
+                <img src="assets/img/platform-terminal.svg" width="40" height="40" alt="">
+                <h3>Command line</h3>
+                <p>Linux, x86-64</p>
+                <a class="button" href="#install-cli">Install steps</a>
+            </li>
         </ul>
+
+        <div class="column manual">
+            <h3 id="install-edge">Edge</h3>
+            <ol class="plain">
+                <li>Download the zip from the <a href="https://github.com/ownpass/edge-extension/releases/latest">latest release</a> and unpack it into a folder that you keep.</li>
+                <li>Open <code>edge://extensions</code> and turn on <strong>Developer mode</strong>.</li>
+                <li>Choose <strong>Load unpacked</strong> and pick that folder.</li>
+                <li>Pin OwnPass to the toolbar, open it and enter your server address.</li>
+            </ol>
+            <p>An extension installed this way does not update itself. For a new version, replace the files in the folder and press reload on the extensions page.</p>
+
+            <h3 id="install-cli">Command line</h3>
+<figure class="term">
+    <figcaption>On your computer</figcaption>
+    <pre tabindex="0"><code>curl -fL -o ownpass https://github.com/ownpass/cli/releases/latest/download/ownpass-linux-x64
+mkdir -p ~/.local/bin
+install -m 755 ownpass ~/.local/bin/ownpass
+ownpass login --server vault.example.com --email you@example.com</code></pre>
+</figure>
+            <p>It is a single file that does not need Node. Copying to the clipboard needs <code>wl-clipboard</code> or <code>xclip</code>. Update with <code>ownpass self-update</code>. All commands are in the <a href="https://github.com/ownpass/cli#readme">command line documentation</a>.</p>
+
+            <h3 id="install-gnome">GNOME</h3>
+            <p>The extension uses the command line client, so install that and log in first. It needs <code>git</code> and <code>make</code>.</p>
+<figure class="term">
+    <figcaption>On your computer</figcaption>
+    <pre tabindex="0"><code>git clone https://github.com/ownpass/gnome-extension
+cd gnome-extension
+make install</code></pre>
+</figure>
+            <p>Log out and in again, so GNOME Shell sees the extension. Then turn it on:</p>
+<figure class="term">
+    <figcaption>On your computer</figcaption>
+    <pre tabindex="0"><code>gnome-extensions enable ownpass@ownpass.github.io</code></pre>
+</figure>
+            <p>Open it from the top bar or with Super+Shift+O.</p>
+        </div>
     </div>
 </section>
 </main>

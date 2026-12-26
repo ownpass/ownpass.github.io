@@ -32,8 +32,8 @@
 <section>
     <div class="wrap guide">
         <h1>Privacy policy</h1>
-        <p>Last updated: 19 December 2026</p>
-        <p>This policy covers the OwnPass apps for Android and iOS, the OwnPass extensions for Chrome and Firefox, the OwnPass web app and server, and this website.</p>
+        <p>Last updated: 25 December 2026</p>
+        <p>This policy covers the OwnPass apps for Android and iOS, the OwnPass extensions for Chrome, Firefox, Edge and GNOME, the OwnPass command line client, web app and server, and this website.</p>
 
         <h2>In short</h2>
         <p>The makers of OwnPass receive no data from the apps. There are no analytics, advertisements or crash reports. The apps talk to the OwnPass server whose address you enter, and that server is run by you or by someone you chose, not by us.</p>
@@ -50,12 +50,14 @@
             <li>your devices: their name, description, IP address, browser or app identification, and when they were last used;</li>
             <li>data needed to log you in safely, such as hashes of login keys and session tokens, the secret for two-step verification, and counters that limit repeated attempts;</li>
             <li>invitations, with the name and e-mail address of the person invited;</li>
+            <li>trusted contacts for emergency access: who they are, the waiting period, when access was asked for, and an encrypted key that only the contact can open;</li>
             <li>item type definitions, which are not encrypted and are visible to everyone on the server.</li>
         </ul>
         <p>Other people on the same server can find your name and e-mail address so that they can share items with you. The server sends e-mail, such as invitations and codes for new devices, through the mail provider that its administrator chose.</p>
+        <p>To show website icons, the apps ask your server for the icon of a website, and the server fetches it from that site. The server therefore learns the domains of your logins, and those sites see the server's address. An administrator can turn icons off.</p>
 
         <h2>What stays on your device</h2>
-        <p>The apps remember the server address, your e-mail address, a token that identifies the device, and information used to detect a changed sharing key or an outdated answer from the server. Keys and decrypted items are removed when the app locks.</p>
+        <p>The apps remember the server address, your e-mail address, a token that identifies the device, and information used to detect a changed sharing key or an outdated answer from the server. Keys and decrypted items are removed when the app locks. The command line client keeps the same on your computer, and holds the unlocked vault in a background process. The GNOME extension asks that process and keeps no keys.</p>
 
         <h2>Permissions</h2>
         <ul>
@@ -64,9 +66,9 @@
             <li><strong>Android, autofill:</strong> if you turn it on, the app looks at the login form being filled and the website or app it belongs to, on your device, to offer the matching item.</li>
             <li><strong>iOS, network and Face ID or Touch ID:</strong> to reach your server and to unlock the app. The app does not receive your face or fingerprint.</li>
             <li><strong>iOS, AutoFill:</strong> if you turn it on, the app uses the website or app you are signing in to, on your device, to offer the matching item.</li>
-            <li><strong>Chrome and Firefox, your server:</strong> to reach the server you entered.</li>
-            <li><strong>Chrome and Firefox, active tab and scripting:</strong> after you open OwnPass, to read the address of the current tab and fill the login you chose. The extension does not collect your browsing history.</li>
-            <li><strong>Chrome and Firefox, storage, alarms and clipboard:</strong> to keep the settings above, lock the vault and clear copied secrets.</li>
+            <li><strong>Chrome, Firefox and Edge, your server:</strong> to reach the server you entered.</li>
+            <li><strong>Chrome, Firefox and Edge, active tab and scripting:</strong> after you open OwnPass, to read the address of the current tab and fill the login you chose. The extension does not collect your browsing history.</li>
+            <li><strong>Chrome, Firefox and Edge, storage, alarms and clipboard:</strong> to keep the settings above, lock the vault and clear copied secrets.</li>
         </ul>
         <p>Data from the browser extensions is used only to provide these features. It is not sold, transferred to third parties, or used for advertising or to judge creditworthiness. The Chrome extension's use of information received from Chrome APIs follows the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
 
