@@ -73,7 +73,10 @@ section { padding-block: 4.5rem; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center; }
 .shot { display: block; border: 1px solid var(--line); border-radius: 14px; }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem 3rem; margin-top: 3rem; }
-.features p { margin: 0; }
+.features > div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: 0.9rem; }
+.features h3 { margin: 0; }
+.features p { grid-column: 1 / -1; margin: 0; }
+.feature-icon { box-sizing: content-box; width: 1.5rem; height: 1.5rem; padding: 0.6rem; border-radius: 12px; background: #e6f6f1; color: var(--green-dark); }
 .table { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; vertical-align: top; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--line); }
@@ -279,7 +282,8 @@ ol.plain > li::before { content: counter(n); position: absolute; left: 0; top: 0
 .cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
 .cards li { grid-column: span 2; max-width: none; }
 .cards li:nth-child(n+4) { grid-column: span 3; }
-@media (max-width: 52rem) { .cards li, .cards li:nth-child(n+4) { grid-column: 1 / -1; } }
+.cards.even li { grid-column: span 2; }
+@media (max-width: 52rem) { .cards li, .cards li:nth-child(n+4), .cards.even li { grid-column: 1 / -1; } }
 .cards a { display: flex; flex-direction: column; height: 100%; padding: 1.5rem; border: 1px solid var(--line); border-radius: 14px; background: var(--white); text-decoration: none; transition: border-color 0.15s, box-shadow 0.15s; }
 .cards a:hover { border-color: var(--green-dark); box-shadow: 0 6px 20px rgb(0 38 62 / 0.1); }
 .cardicon { width: 1.75rem; height: 1.75rem; box-sizing: content-box; padding: 0.7rem; margin-bottom: 1rem; border-radius: 12px; background: var(--navy); color: var(--green); }

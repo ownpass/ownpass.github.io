@@ -21,7 +21,7 @@
         <a href="./"><img src="assets/img/horizontal-reversed.svg" alt="OwnPass home"></a>
         <nav aria-label="Main">
             <a href="./#features">Features</a>
-            <a href="./#security">Security</a>
+            <a href="security.html">Security</a>
             <a href="./#download">Download</a>
             <a href="install.html">Install</a>
             <a href="docs.html" aria-current="page">Docs</a>
@@ -46,7 +46,7 @@
 <li><a href="install.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Install</a></li>
 <li><a href="maintenance.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>Updates and backups</a></li>
 <li><a href="hardening.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>Hardening the server</a></li>
-<li><a href="security.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security and threat model</a></li>
+<li><a href="security.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security</a></li>
 <li><a href="administration.html" aria-current="page"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></svg>Running it for others</a></li>
         </ul>
         <h2>On this page</h2>
@@ -80,7 +80,7 @@
 
 <h2 id="when-someone-dies-or-cannot-act">When someone dies or cannot act</h2>
 <p>People can name trusted contacts in the web app (Emergency access). A contact asks for access, the owner is mailed, and after the waiting period the contact can read what the owner owns. It only works if it was set up beforehand. Deactivating the account does not remove the contacts, so they can still ask.</p>
-<p>Run the hourly <code>purge</code> job of the compose files, since it sends the reminders. To turn emergency access off for everybody, set <code>EMERGENCY_ACCESS=off</code> in <code>.env</code>. Website icons are turned off with <code>ICONS=off</code>.</p>
+<p>Run the hourly <code>purge</code> job of the compose files, since it sends the reminders. To turn emergency access off for everybody, set <code>EMERGENCY_ACCESS=off</code> in <code>.env</code>. Website icons are turned off for everybody with <code>ICONS=off</code>; each user can also turn them off for their own account.</p>
 
 <h2 id="someone-forgot-their-master-password">Someone forgot their master password</h2>
 <p>They use their recovery key on the login screen. It sets a new password without needing the old one, and nothing is lost. <strong>You cannot reset it for them.</strong> That is how the encryption works, and nobody can change it, including you.</p>
@@ -110,7 +110,7 @@
     <li><strong>Find the cause</strong> before going back online, and read the <a href="hardening.html">hardening checklist</a> again.</li>
 </ol>
 <p>If you found a weakness in OwnPass itself, please <a href="https://github.com/ownpass/.github/security/advisories/new">report it privately</a>.</p>
-<nav class="pn" aria-label="Next and previous page"><a class="prev" href="security.html"><span>Previous</span>Security and threat model</a><span></span></nav>
+<nav class="pn" aria-label="Next and previous page"><a class="prev" href="hardening.html"><span>Previous</span>Hardening the server</a><span></span></nav>
         </div>
     </div>
 </section>
@@ -124,7 +124,7 @@
         <nav aria-label="Footer">
             <div>
                 <h2>Product</h2>
-                <ul><li><a href="./#features">Features</a></li><li><a href="./#security">Security</a></li><li><a href="./#download">Download</a></li></ul>
+                <ul><li><a href="./#features">Features</a></li><li><a href="security.html">Security</a></li><li><a href="./#download">Download</a></li></ul>
             </div>
             <div>
                 <h2>Help</h2>

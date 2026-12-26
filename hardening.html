@@ -21,7 +21,7 @@
         <a href="./"><img src="assets/img/horizontal-reversed.svg" alt="OwnPass home"></a>
         <nav aria-label="Main">
             <a href="./#features">Features</a>
-            <a href="./#security">Security</a>
+            <a href="security.html">Security</a>
             <a href="./#download">Download</a>
             <a href="install.html">Install</a>
             <a href="docs.html" aria-current="page">Docs</a>
@@ -46,7 +46,7 @@
 <li><a href="install.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Install</a></li>
 <li><a href="maintenance.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>Updates and backups</a></li>
 <li><a href="hardening.html" aria-current="page"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>Hardening the server</a></li>
-<li><a href="security.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security and threat model</a></li>
+<li><a href="security.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security</a></li>
 <li><a href="administration.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></svg>Running it for others</a></li>
         </ul>
         <h2>On this page</h2>
@@ -124,15 +124,7 @@ PermitRootLogin no</code></pre>
 <h2 id="5-https">5. HTTPS</h2>
 <ul>
     <li>Use a certificate from a public authority. The phone apps do not accept self-signed certificates.</li>
-    <li>Send <code>Strict-Transport-Security</code> (HSTS), so browsers never try plain HTTP. <strong>The bundled Caddy does not send it.</strong> Check what you send: <code>curl -sI https://vault.example.com | grep -i strict</code>. With your own proxy, add the header there.</li>
-</ul>
-<p>With the bundled Caddy, add one option to the <code>command</code> of the <code>caddy</code> service in <code>docker-compose.prod.yml</code>, then run the <code>up -d</code> command again. Do this only once HTTPS works, because browsers remember HSTS for the whole period (here a year). A new release replaces the file, so add it again after an update.</p>
-<figure class="term">
-    <figcaption>The command line of the caddy service</figcaption>
-    <pre tabindex="0"><code>caddy reverse-proxy --from ${DOMAIN:?set DOMAIN in .env} --to web:80 --header-down "Strict-Transport-Security: max-age=31536000"</code></pre>
-</figure>
-
-<ul>
+    <li>Send <code>Strict-Transport-Security</code> (HSTS), so browsers never try plain HTTP. The bundled Caddy sends it for a year. With your own proxy, add the header there. Check what you send: <code>curl -sI https://vault.example.com | grep -i strict</code>.</li>
     <li>Keep renewal working. An expired certificate locks every user out. Watch the expiry date from outside (see monitoring below).</li>
 </ul>
 
@@ -171,7 +163,7 @@ PermitRootLogin no</code></pre>
 <li><label><input type="checkbox"><span>Nightly backup, an off-site copy, and a restore you have tested</span></label></li>
 <li><label><input type="checkbox"><span>Monitoring on the address, the certificate and the disk</span></label></li>
 </ul>
-<nav class="pn" aria-label="Next and previous page"><a class="prev" href="maintenance.html"><span>Previous</span>Updates and backups</a><a class="next" href="security.html"><span>Next</span>Security and threat model</a></nav>
+<nav class="pn" aria-label="Next and previous page"><a class="prev" href="maintenance.html"><span>Previous</span>Updates and backups</a><a class="next" href="administration.html"><span>Next</span>Running it for others</a></nav>
         </div>
     </div>
 </section>
@@ -185,7 +177,7 @@ PermitRootLogin no</code></pre>
         <nav aria-label="Footer">
             <div>
                 <h2>Product</h2>
-                <ul><li><a href="./#features">Features</a></li><li><a href="./#security">Security</a></li><li><a href="./#download">Download</a></li></ul>
+                <ul><li><a href="./#features">Features</a></li><li><a href="security.html">Security</a></li><li><a href="./#download">Download</a></li></ul>
             </div>
             <div>
                 <h2>Help</h2>

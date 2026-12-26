@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>What it protects against | OwnPass</title>
+    <meta name="description" content="What happens to your passwords when a phone is lost or a server is hacked.">
+    <meta property="og:title" content="What it protects against | OwnPass">
+    <meta property="og:description" content="What happens to your passwords when a phone is lost or a server is hacked.">
+    <meta property="og:image" content="https://ownpass.github.io/assets/img/og-image.png">
+    <link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <script src="install.js" defer></script>
+</head>
+<body class="install docs">
+<header>
+    <div class="wrap">
+        <a href="./"><img src="assets/img/horizontal-reversed.svg" alt="OwnPass home"></a>
+        <nav aria-label="Main">
+            <a href="./#features">Features</a>
+            <a href="security.html" aria-current="page">Security</a>
+            <a href="./#download">Download</a>
+            <a href="install.html">Install</a>
+            <a href="docs.html">Docs</a>
+            <a href="https://github.com/ownpass">GitHub</a>
+        </nav>
+    </div>
+</header>
+<main>
+<div class="intro">
+    <div class="wrap">
+        <p class="crumb"><a href="security.html">Security</a></p>
+        <div class="titlerow"><svg class="badge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><h1>What it protects against</h1></div>
+        <p class="lead">What happens to your passwords when things go wrong, and what you can do to stay safe.</p>
+    </div>
+</div>
+<section>
+    <div class="wrap doc">
+<aside class="side">
+    <nav aria-label="Security">
+        <h2>Security</h2>
+        <ul class="pages">
+<li><a href="security.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Overview</a></li>
+<li><a href="basics.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>The short version</a></li>
+<li><a href="protection.html" aria-current="page"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>What it protects against</a></li>
+<li><a href="encryption.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16 7l3 3M13.5 9.5l2 2"/></svg>How your data is protected</a></li>
+<li><a href="report.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></svg>Report a security problem</a></li>
+<li><a href="researchers.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg>For security researchers</a></li>
+<li><a href="hardening.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>Harden your server</a></li>
+        </ul>
+        <h2>On this page</h2>
+        <ul class="toc">
+<li><a href="#when-things-go-wrong">When things go wrong</a></li>
+<li><a href="#what-you-can-do">What you can do</a></li>
+<li><a href="#what-ownpass-cannot-protect-you-from">What OwnPass cannot protect you from</a></li>
+        </ul>
+    </nav>
+</aside>
+        <div class="doc-body">
+<h2 id="when-things-go-wrong">When things go wrong</h2>
+<div class="threats">
+<article class="threat"><h3>You lose your phone or laptop</h3><dl><dt>What a finder gets</dt><dd>A locked app. Your master password is needed to open it. A phone set up for fingerprint or face unlock can be opened that way too.</dd><dt>What protects you</dt><dd>OwnPass locks itself after a while, and your device should have a screen lock. Remove the lost device from your account afterwards.</dd></dl></article>
+<article class="threat"><h3>Someone steals a copy of the server’s data</h3><dl><dt>What they get</dt><dd>Scrambled items, and the names, e-mail addresses and devices of the users. They can try to guess master passwords.</dd><dt>What protects you</dt><dd>A long master password. Every guess is made deliberately slow and costly.</dd></dl></article>
+<article class="threat"><h3>Someone breaks into the server</h3><dl><dt>What they get</dt><dd>They cannot read your stored items. While they are in, they learn which websites you use if icons are on (they can switch them on), they can delete things, show you old versions, or sign in as someone who logged in during that time. They can also tamper with the website version.</dd><dt>What protects you</dt><dd>Using the apps instead of the website, two-step verification, and backups.</dd></dl></article>
+<article class="threat"><h3>The person who runs the server turns against you</h3><dl><dt>What they get</dt><dd>The same as someone who breaks in. They can also block your account.</dd><dt>What protects you</dt><dd>Only use a server run by yourself or by someone you trust.</dd></dl></article>
+<article class="threat"><h3>Someone listens in on your connection</h3><dl><dt>What they get</dt><dd>Only scrambled data.</dd><dt>What protects you</dt><dd>An encrypted connection (HTTPS). Whoever runs the server has to set this up properly.</dd></dl></article>
+<article class="threat"><h3>Someone tries to guess your password</h3><dl><dt>What they get</dt><dd>Very little. After a few wrong tries they have to wait.</dd><dt>What protects you</dt><dd>A new device also needs a code that is e-mailed to you, and you can add a second step with an authenticator app.</dd></dl></article>
+<article class="threat"><h3>A fake website asks for your password</h3><dl><dt>What they get</dt><dd>Whatever you type there.</dd><dt>What protects you</dt><dd>Check the web address before you type your master password.</dd></dl></article>
+<article class="threat"><h3>A trusted contact asks for your passwords</h3><dl><dt>What they get</dt><dd>If you allowed them as an emergency contact and you do not refuse in time, they can read your passwords.</dd><dt>What protects you</dt><dd>Only choose people you trust completely, set a long enough waiting time, and watch your e-mail. Someone who controls the server and works with your contact could skip the wait.</dd></dl></article>
+</div>
+
+<h2 id="what-you-can-do">What you can do</h2>
+<div class="facts">
+    <div class="fact"><h3>Choose a long master password</h3><p>Four or five random words are better than a short, complicated one. Do not use it anywhere else.</p></div>
+    <div class="fact"><h3>Keep your recovery key on paper</h3><p>You get it when you sign up, and it is shown only once. Put it somewhere safe.</p></div>
+    <div class="fact"><h3>Turn on two-step verification</h3><p>You then need a code from your phone as well as your password.</p></div>
+    <div class="fact"><h3>Use the apps</h3><p>Use the phone apps and browser extensions for daily work, rather than the website.</p></div>
+    <div class="fact"><h3>Update your devices</h3><p>Old software is easier to break into.</p></div>
+    <div class="fact"><h3>Protect your e-mail</h3><p>The codes that let a new device in are sent there.</p></div>
+</div>
+
+<h2 id="what-ownpass-cannot-protect-you-from">What OwnPass cannot protect you from</h2>
+<div class="facts">
+    <div class="fact"><h3>A virus on your device</h3><p>It can see what you see once OwnPass is open. Automatic locking shortens that time, but does not remove the risk.</p></div>
+    <div class="fact"><h3>A server that cheats from the start</h3><p>Your devices warn you when the server shows something older than they saw before. A brand new device has nothing to compare with.</p></div>
+    <div class="fact"><h3>Sharing with the wrong person</h3><p>The first time you share with someone, check with them that the code OwnPass shows for them matches theirs. That proves nobody has put themselves in between.</p></div>
+    <div class="fact"><h3>Being young software</h3><p>No independent security company has examined OwnPass yet. Keep your server and apps up to date.</p></div>
+</div>
+<nav class="pn" aria-label="Next and previous page"><a class="prev" href="basics.html"><span>Previous</span>The short version</a><a class="next" href="encryption.html"><span>Next</span>How your data is protected</a></nav>
+        </div>
+    </div>
+</section>
+</main>
+<footer>
+    <div class="wrap">
+        <div class="brand">
+            <img src="assets/img/horizontal-reversed.svg" alt="OwnPass">
+            <p>A password manager that you run on your own server.</p>
+        </div>
+        <nav aria-label="Footer">
+            <div>
+                <h2>Product</h2>
+                <ul><li><a href="./#features">Features</a></li><li><a href="security.html">Security</a></li><li><a href="./#download">Download</a></li></ul>
+            </div>
+            <div>
+                <h2>Help</h2>
+                <ul><li><a href="install.html">Install guide</a></li><li><a href="docs.html">Documentation</a></li><li><a href="faq.html">FAQ</a></li><li><a href="https://github.com/ownpass/ownpass.github.io/issues">Report a problem</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="https://github.com/ownpass/.github/security/advisories/new">Report a security problem</a></li></ul>
+            </div>
+            <div>
+                <h2>Project</h2>
+                <ul><li><a href="https://github.com/ownpass">Source code</a></li><li><a href="https://github.com/ownpass/ownpass/releases">Releases</a></li><li><a href="https://github.com/ownpass/brand-kit">Brand kit</a></li></ul>
+            </div>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
-    <title>Security and threat model | OwnPass</title>
-    <meta name="description" content="What OwnPass protects, from whom, and what it cannot protect you from.">
-    <meta property="og:title" content="Security and threat model | OwnPass">
-    <meta property="og:description" content="What OwnPass protects, from whom, and what it cannot protect you from.">
+    <title>Security | OwnPass</title>
+    <meta name="description" content="How safe OwnPass is, what we stand for, and where the protection stops.">
+    <meta property="og:title" content="Security | OwnPass">
+    <meta property="og:description" content="How safe OwnPass is, what we stand for, and where the protection stops.">
     <meta property="og:image" content="https://ownpass.github.io/assets/img/og-image.png">
     <link rel="icon" href="assets/img/favicon.ico" sizes="48x48">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -21,10 +21,10 @@
         <a href="./"><img src="assets/img/horizontal-reversed.svg" alt="OwnPass home"></a>
         <nav aria-label="Main">
             <a href="./#features">Features</a>
-            <a href="./#security">Security</a>
+            <a href="security.html" aria-current="page">Security</a>
             <a href="./#download">Download</a>
             <a href="install.html">Install</a>
-            <a href="docs.html" aria-current="page">Docs</a>
+            <a href="docs.html">Docs</a>
             <a href="https://github.com/ownpass">GitHub</a>
         </nav>
     </div>
@@ -32,105 +32,14 @@
 <main>
 <div class="intro">
     <div class="wrap">
-        <p class="crumb"><a href="docs.html">Documentation</a></p>
-        <div class="titlerow"><svg class="badge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h1>Security and threat model</h1></div>
-        <p class="lead">A password manager asks for a lot of trust. This page says what that trust rests on, who the design guards against, and where it stops.</p>
+        <div class="titlerow"><svg class="badge" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h1>Security</h1></div>
+        <p class="lead">A password manager holds the keys to your life. Here is how OwnPass keeps them safe, what we stand for, and where the protection stops.</p>
     </div>
 </div>
 <section>
-    <div class="wrap doc">
-<aside class="side">
-    <nav aria-label="Documentation">
-        <h2>Documentation</h2>
-        <ul class="pages">
-<li><a href="install.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Install</a></li>
-<li><a href="maintenance.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>Updates and backups</a></li>
-<li><a href="hardening.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>Hardening the server</a></li>
-<li><a href="security.html" aria-current="page"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Security and threat model</a></li>
-<li><a href="administration.html"><svg class="mini" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></svg>Running it for others</a></li>
-        </ul>
-        <h2>On this page</h2>
-        <ul class="toc">
-<li><a href="#the-idea-in-one-paragraph">The idea in one paragraph</a></li>
-<li><a href="#who-the-design-guards-against">Who the design guards against</a></li>
-<li><a href="#what-you-must-do-yourself">What you must do yourself</a></li>
-<li><a href="#what-ownpass-cannot-protect-you-from">What OwnPass cannot protect you from</a></li>
-<li><a href="#how-logging-in-is-protected">How logging in is protected</a></li>
-<li><a href="#more">More</a></li>
-        </ul>
-    </nav>
-</aside>
+    <div class="wrap doc solo">
         <div class="doc-body">
-<h2 id="the-idea-in-one-paragraph">The idea in one paragraph</h2>
-<p>Everything is encrypted on your device before it is sent. Your master password is turned into keys with Argon2id, and your items are encrypted with AES-256-GCM, including their names, websites and types. The server stores ciphertext and a login key from which it cannot decrypt anything. So the server is useful to attackers mainly for what it controls, not for what it holds.</p>
-<figure class="flow" role="group" aria-label="Your device holds the keys and the readable items. Only encrypted data crosses to the server.">
-    <div class="stage you"><span class="tag">Your device</span><h3>Readable here</h3><ul><li>Your master password</li><li>The keys made from it</li><li>Your items, in the clear</li></ul></div>
-    <div class="wire"><span>HTTPS</span><b>encrypted items only</b></div>
-    <div class="stage srv"><span class="tag">Your server</span><h3>Scrambled here</h3><ul><li>Encrypted items and keys</li><li>A hash of the login key</li><li>Names, e-mail addresses, devices</li></ul></div>
-</figure>
-
-<h2 id="who-the-design-guards-against">Who the design guards against</h2>
-<div class="threats">
-<article class="threat"><h3>Your database or a backup is stolen</h3><dl><dt>What the attacker gets</dt><dd>Encrypted items, e-mail addresses and names, who shares with whom, devices and IP addresses. Not your items, and no working login. They can guess master passwords offline.</dd><dt>What protects you</dt><dd>Argon2id on your device and again on the server. A long master password. Treat the backup like a secret.</dd></dl></article>
-<article class="threat"><h3>Someone breaks into the server for a while</h3><dl><dt>What the attacker gets</dt><dd>Everything above, plus the login key of every user who logs in during that time, which lets them act as that user on the server. They can delete records, hide changes or serve older versions. They still cannot read items.</dd><dt>What protects you</dt><dd>Device approval and two-step verification still apply. Devices that synced before notice rollbacks. See hardening, and the recovery steps for a hacked server.</dd></dl></article>
-<article class="threat"><h3>The server administrator turns bad</h3><dl><dt>What the attacker gets</dt><dd>The same as a break-in. An administrator can also invite or block accounts.</dd><dt>What protects you</dt><dd>Run the server yourself, or trust the person who does. Shared items only reach people you share with, if you check their key.</dd></dl></article>
-<article class="threat"><h3>A trusted contact asks for access</h3><dl><dt>What the attacker gets</dt><dd>After the waiting period, a read-only copy of everything you own, unless you refused.</dd><dt>What protects you</dt><dd>Compare their fingerprint before adding them, choose a long enough waiting period, and watch your mail. The server enforces the wait, not the encryption, so someone who controls the server and works with the contact can skip it.</dd></dl></article>
-<article class="threat"><h3>Someone listens on the network</h3><dl><dt>What the attacker gets</dt><dd>Encrypted traffic only.</dd><dt>What protects you</dt><dd>HTTPS, and the apps refuse a certificate that is not valid.</dd></dl></article>
-<article class="threat"><h3>Someone guesses passwords online</h3><dl><dt>What the attacker gets</dt><dd>Nothing, in practice.</dd><dt>What protects you</dt><dd>Limits per address and per account, a code mailed to approve each new device, and optional two-step verification.</dd></dl></article>
-<article class="threat"><h3>A phone or laptop is stolen</h3><dl><dt>What the attacker gets</dt><dd>A locked vault, which is encrypted and needs your password.</dd><dt>What protects you</dt><dd>Auto-lock (by default 15 minutes without activity in the web app and extension, one minute in the background on Android) and a screen lock on the device. Forget the device in your account afterwards.</dd></dl></article>
-<article class="threat"><h3>You are tricked on a look-alike page</h3><dl><dt>What the attacker gets</dt><dd>Whatever you type there.</dd><dt>What protects you</dt><dd>The apps only talk to the server address you entered. Check the address bar before typing a master password.</dd></dl></article>
-</div>
-
-<h2 id="what-you-must-do-yourself">What you must do yourself</h2>
-<p>Encryption cannot do these for you:</p>
-<div class="facts">
-    <div class="fact"><h3>Choose a long master password</h3><p>A passphrase of four or five random words beats a short complicated one. The web app can make one for you. Use it nowhere else.</p></div>
-    <div class="fact"><h3>Store the recovery key offline</h3><p>Print it or write it down and put it somewhere safe. It is shown once. Without the master password and the recovery key, nobody can open your vault, and an administrator cannot reset it. That is on purpose.</p></div>
-    <div class="fact"><h3>Turn on two-step verification</h3><p>in your profile, and keep the backup codes apart from your phone.</p></div>
-    <div class="fact"><h3>Prefer the apps over the web app</h3><p>See below.</p></div>
-    <div class="fact"><h3>Keep your devices clean and updated</h3><p>Software that can read your screen or keyboard, or a browser page that has been tampered with, sees what you see after you unlock.</p></div>
-    <div class="fact"><h3>Protect your mailbox</h3><p>It receives the codes that approve new devices.</p></div>
-</div>
-
-<h2 id="what-ownpass-cannot-protect-you-from">What OwnPass cannot protect you from</h2>
-<p>Better to know these now than to learn them later.</p>
-<div class="facts">
-    <div class="fact"><h3>The web app is served by your server</h3><p>Whoever controls the server can change that app and capture what you type. The phone apps and browser extensions do not load their code from your server, so use them for daily work, and keep the web app for administration and for places where you cannot install anything.</p></div>
-    <div class="fact"><h3>A compromised device</h3><p>Malware on the device where you unlock your vault sees the vault. Auto-lock narrows the window. It does not close it.</p></div>
-    <div class="fact"><h3>A server that lies from the very first day</h3><p>Records can be rolled back or hidden. A device that has synced before warns you when that happens, but a new device cannot know what it never saw.</p></div>
-    <div class="fact"><h3>The login key can be replayed by a live malicious server</h3><p>A newer login method that avoids this (OPAQUE) is planned, but is not there yet.</p></div>
-    <div class="fact"><h3>Sharing relies on first use</h3><p>When you first share with someone, you trust the key the server shows you. Compare the fingerprint with the other person if it matters.</p></div>
-    <div class="fact"><h3>What the server can see</h3><p>Names and e-mail addresses, how many items and when they change, who shares with whom, and device addresses.</p></div>
-    <div class="fact"><h3>Young software</h3><p>The cryptography specification is still a draft. Update often, and read the release notes.</p></div>
-</div>
-
-<h2 id="how-logging-in-is-protected">How logging in is protected</h2>
-<ul>
-    <li>A new device must be approved with a code mailed to the account. The code has a few attempts and then stops working.</li>
-    <li>Sessions are short. An access token lasts 15 minutes, a refresh token 30 days and is replaced every time it is used, so a stolen copy that is used twice gives itself away. Changing your password ends your other sessions.</li>
-    <li>The server stores only a hash of the login key, and never the login key itself.</li>
-    <li>Asking whether an e-mail address has an account gives the same answer in the same time, whether it does or not.</li>
-</ul>
-<p>The server also limits how often things can be tried, per address, per e-mail address or per account, in a window of 15 minutes (login, 2FA codes and account recovery) or an hour (registering, new devices):</p>
-<div class="table">
-<table>
-    <tr><th scope="col">Action</th><th scope="col">Limit</th></tr>
-    <tr><td>Logging in</td><td>10 for one e-mail address and 60 from one address, in 15 minutes</td></tr>
-    <tr><td>Two-step verification codes</td><td>10 for one account and 60 from one address, in 15 minutes</td></tr>
-    <tr><td>Account recovery</td><td>5 for one e-mail address and 30 from one address, in 15 minutes</td></tr>
-    <tr><td>Registering</td><td>10 from one address, in an hour</td></tr>
-    <tr><td>Adding a new device</td><td>10 per account per hour</td></tr>
-</table>
-</div>
-<p>Someone who knows an e-mail address can use up its login attempts and lock that person out for the rest of the window. That is the price of limiting guessing. It passes by itself.</p>
-
-<h2 id="more">More</h2>
-<ul>
-    <li>The full design, including every key and format, is in the cryptography specification (<code>crypto-spec.md</code> in the <code>ownpass/spec</code> repository).</li>
-    <li>Found a weakness? Report it privately through <a href="https://github.com/ownpass/.github/security/advisories/new">GitHub security advisories</a>, not in a public issue.</li>
-    <li>Next: <a href="hardening.html">harden your server</a>.</li>
-</ul>
-<nav class="pn" aria-label="Next and previous page"><a class="prev" href="hardening.html"><span>Previous</span>Hardening the server</a><a class="next" href="administration.html"><span>Next</span>Running it for others</a></nav>
+<ul class="cards even"><li><a href="basics.html"><svg class="cardicon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span class="kicker">Start here</span><h2>The short version</h2><p>Who can read your passwords, what we stand for, and what to know before you start.</p><span class="more">Read</span></a></li><li><a href="protection.html"><svg class="cardicon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="kicker">If something goes wrong</span><h2>What it protects against</h2><p>A lost phone, a hacked server, a stolen backup: what happens to your passwords then.</p><span class="more">Read</span></a></li><li><a href="encryption.html"><svg class="cardicon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16 7l3 3M13.5 9.5l2 2"/></svg><span class="kicker">Under the hood</span><h2>How your data is protected</h2><p>What happens to a password after you save it, share it or forget your own.</p><span class="more">Read</span></a></li><li><a href="hardening.html"><svg class="cardicon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg><span class="kicker">For whoever runs it</span><h2>Harden your server</h2><p>Do you run the server? These steps make it harder to break into.</p><span class="more">Read</span></a></li><li><a href="report.html"><svg class="cardicon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></svg><span class="kicker">Found a weakness?</span><h2>Report a security problem</h2><p>How to tell us privately, and what to put in the report.</p><span class="more">Read</span></a></li><li><a href="researchers.html"><svg class="cardicon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg><span class="kicker">The technical view</span><h2>For security researchers</h2><p>The design, the known weaknesses, what is missing, and how to check our releases.</p><span class="more">Read</span></a></li></ul>
         </div>
     </div>
 </section>
@@ -144,7 +53,7 @@
         <nav aria-label="Footer">
             <div>
                 <h2>Product</h2>
-                <ul><li><a href="./#features">Features</a></li><li><a href="./#security">Security</a></li><li><a href="./#download">Download</a></li></ul>
+                <ul><li><a href="./#features">Features</a></li><li><a href="security.html">Security</a></li><li><a href="./#download">Download</a></li></ul>
             </div>
             <div>
                 <h2>Help</h2>
