@@ -13,7 +13,6 @@
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
-    <script src="install.js" defer></script>
 </head>
 <body class="home">
 <header>
@@ -139,57 +138,22 @@
                 <img src="assets/img/platform-edge.svg" width="40" height="40" alt="">
                 <h3>Edge</h3>
                 <p>Microsoft Edge on your computer</p>
-                <a class="button" href="#install-edge">Install steps</a>
+                <a class="button" href="https://microsoftedge.microsoft.com/addons/detail/ownpass/EXTENSION_ID">Add to Edge</a>
             </li>
             <li>
                 <img src="assets/img/platform-gnome.svg" width="40" height="40" alt="">
                 <h3>GNOME</h3>
-                <p>GNOME Shell 45 to 51</p>
-                <a class="button" href="#install-gnome">Install steps</a>
+                <p>GNOME Shell 45 to 51, with the command line client</p>
+                <a class="button" href="https://extensions.gnome.org/extension/EXTENSION_ID/ownpass/">Get the extension</a>
             </li>
             <li>
                 <img src="assets/img/platform-terminal.svg" width="40" height="40" alt="">
                 <h3>Command line</h3>
                 <p>Linux, x86-64</p>
-                <a class="button" href="#install-cli">Install steps</a>
+                <a class="button" href="https://github.com/ownpass/cli#install">Get it on GitHub</a>
             </li>
         </ul>
 
-        <div class="column manual">
-            <h3 id="install-edge">Edge</h3>
-            <ol class="plain">
-                <li>Download the zip from the <a href="https://github.com/ownpass/edge-extension/releases/latest">latest release</a> and unpack it into a folder that you keep.</li>
-                <li>Open <code>edge://extensions</code> and turn on <strong>Developer mode</strong>.</li>
-                <li>Choose <strong>Load unpacked</strong> and pick that folder.</li>
-                <li>Pin OwnPass to the toolbar, open it and enter your server address.</li>
-            </ol>
-            <p>An extension installed this way does not update itself. For a new version, replace the files in the folder and press reload on the extensions page.</p>
-
-            <h3 id="install-cli">Command line</h3>
-<figure class="term">
-    <figcaption>On your computer</figcaption>
-    <pre tabindex="0"><code>curl -fL -o ownpass https://github.com/ownpass/cli/releases/latest/download/ownpass-linux-x64
-mkdir -p ~/.local/bin
-install -m 755 ownpass ~/.local/bin/ownpass
-ownpass login --server vault.example.com --email you@example.com</code></pre>
-</figure>
-            <p>It is a single file that does not need Node. Copying to the clipboard needs <code>wl-clipboard</code> or <code>xclip</code>. Update with <code>ownpass self-update</code>. All commands are in the <a href="https://github.com/ownpass/cli#readme">command line documentation</a>.</p>
-
-            <h3 id="install-gnome">GNOME</h3>
-            <p>The extension uses the command line client, so install that and log in first. It needs <code>git</code> and <code>make</code>.</p>
-<figure class="term">
-    <figcaption>On your computer</figcaption>
-    <pre tabindex="0"><code>git clone https://github.com/ownpass/gnome-extension
-cd gnome-extension
-make install</code></pre>
-</figure>
-            <p>Log out and in again, so GNOME Shell sees the extension. Then turn it on:</p>
-<figure class="term">
-    <figcaption>On your computer</figcaption>
-    <pre tabindex="0"><code>gnome-extensions enable ownpass@ownpass.github.io</code></pre>
-</figure>
-            <p>Open it from the top bar or with Super+Shift+O.</p>
-        </div>
     </div>
 </section>
 </main>
